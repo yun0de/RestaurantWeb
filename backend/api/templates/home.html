@@ -14,24 +14,24 @@
 
         <h1 class="reveal-up max-w-4xl font-boong-serif text-6xl leading-none text-boong-ink md:text-7xl lg:text-8xl" style="--delay: 0.08s">
           {% blocktrans trimmed %}
-            A taste of <br>
-            <span class="italic text-boong-crimson">family,</span> deep <br>
-            in the city.
+            Family recipes,<br>
+            <span class="italic text-boong-crimson">at the heart</span><br>
+            of the city.
           {% endblocktrans %}
         </h1>
 
         <p class="reveal-up mt-8 max-w-md text-lg leading-relaxed text-boong-ink/70 md:text-xl" style="--delay: 0.16s">
-          {% trans "Intimate, authentic Asian dining crafted with fresh ingredients, slow recipes, and the kind of welcome that makes a table feel like home." %}
+          {% trans "Vietnamese dishes made with fresh ingredients, noodles prepared in-house, slow-simmered broths, and the warmth of a family table." %}
         </p>
 
         <div class="reveal-up mt-7 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3" style="--delay: 0.2s">
           <div class="hero-proof">
-            <span>{% trans "In-house" %}</span>
-            <strong>{% trans "Home made fresh noodles" %}</strong>
+            <span>{% trans "Made in-house" %}</span>
+            <strong>{% trans "Fresh noodles every day" %}</strong>
           </div>
           <div class="hero-proof">
-            <span>{% trans "Every day" %}</span>
-            <strong>{% trans "Fresh herbs & broth" %}</strong>
+            <span>{% trans "Slow-simmered" %}</span>
+            <strong>{% trans "Broths with fresh herbs" %}</strong>
           </div>
           <div class="hero-proof">
             <span>{% trans "Family" %}</span>
@@ -60,7 +60,7 @@
               fetchpriority="high"
               decoding="async"
             >
-            <figcaption>{% trans "Home made fresh noodles" %}</figcaption>
+            <figcaption>{% trans "Fresh noodles made in-house" %}</figcaption>
           </figure>
 
           <figure class="hero-photo-accent image-zoom-container">
@@ -79,7 +79,7 @@
 
           <div class="hero-signature-badge">
             <span>01</span>
-            <p>{% trans "Signature bowls, home made noodles, vivid herbs, real steam." %}</p>
+            <p>{% trans "House-made noodles, fragrant broths, fresh herbs, real steam." %}</p>
           </div>
         </div>
       </div>
@@ -98,29 +98,29 @@
           {% blocktrans trimmed %}
             Rooted in <br>
             <span class="italic text-boong-gold">tradition,</span><br>
-            served with grace.
+            served with warmth.
           {% endblocktrans %}
         </h2>
         <p class="reveal-up mt-8 max-w-sm leading-relaxed text-boong-ivory/60" style="--delay: 0.08s">
-          {% trans "We cook the food we grew up with: honest, generous, aromatic, and prepared with the calm patience real flavor needs." %}
+          {% trans "We cook the Vietnamese food we grew up with: generous, aromatic, and made with the patience that brings every flavor to life." %}
         </p>
       </div>
 
       <div class="grid gap-10 md:col-span-8 md:grid-cols-3">
         <div class="reveal-up value-panel" style="--delay: 0.12s">
           <span class="value-index">01</span>
-          <h3>{% trans "Authentic Recipes" %}</h3>
-          <p>{% trans "Traditional dishes, familiar spices, and the kind of flavors that stay close to their roots." %}</p>
+          <h3>{% trans "Family Recipes" %}</h3>
+          <p>{% trans "Vietnamese dishes shaped by family tradition and the flavors we know by heart." %}</p>
         </div>
         <div class="reveal-up value-panel" style="--delay: 0.2s">
           <span class="value-index">02</span>
-          <h3>{% trans "Fresh Ingredients" %}</h3>
-          <p>{% trans "Produce selected every morning, herbs kept bright, noodles prepared in-house, and sauces made with patience." %}</p>
+          <h3>{% trans "Fresh, Every Day" %}</h3>
+          <p>{% trans "Fresh herbs and vegetables, noodles prepared in-house, and sauces made with time and care." %}</p>
         </div>
         <div class="reveal-up value-panel" style="--delay: 0.28s">
           <span class="value-index">03</span>
-          <h3>{% trans "Warm Hosting" %}</h3>
-          <p>{% trans "Service that feels relaxed and personal, whether you stop by for lunch or settle in for dinner." %}</p>
+          <h3>{% trans "A Warm Welcome" %}</h3>
+          <p>{% trans "Relaxed, personal service, whether you stop by for a quick lunch or stay for dinner." %}</p>
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
       <div class="reveal-up mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p class="mb-4 text-sm uppercase text-boong-jade">{% trans "From the Kitchen" %}</p>
-          <h2 class="font-boong-serif text-5xl leading-none text-boong-ink md:text-6xl">{% trans "The Signatures." %}</h2>
+          <h2 class="font-boong-serif text-5xl leading-none text-boong-ink md:text-6xl">{% trans "House Favorites." %}</h2>
         </div>
         <a href="{% url 'menu' %}" class="w-fit border-b border-boong-crimson pb-1 text-sm uppercase text-boong-crimson transition hover:border-boong-ink hover:text-boong-ink">{% trans "View Full Menu" %}</a>
       </div>
@@ -193,7 +193,7 @@
       <span class="menu-discovery-fill"></span>
       <span class="relative z-10">
         <span class="block font-boong-serif text-5xl text-boong-ivory transition group-hover:text-boong-ink">{% trans "Web Menu" %}</span>
-        <span class="mt-2 block text-sm uppercase text-boong-ivory/60 transition group-hover:text-boong-ink/60">{% trans "Clean and Scannable" %}</span>
+        <span class="mt-2 block text-sm uppercase text-boong-ivory/60 transition group-hover:text-boong-ink/60">{% trans "Quick to Browse" %}</span>
       </span>
     </a>
     <a href="{% url 'menu' %}#menu-pdf" class="menu-discovery group">
@@ -212,7 +212,7 @@
       <div class="reveal-up mb-12 text-center">
         <p class="mb-4 text-sm uppercase text-boong-crimson">{% trans "The Family Story" %}</p>
         <h2 class="font-boong-serif text-5xl leading-none text-boong-ink md:text-6xl">
-          {% blocktrans trimmed %}Two hearts,<br>one lineage.{% endblocktrans %}
+          {% blocktrans trimmed %}Two journeys,<br>one table.{% endblocktrans %}
         </h2>
       </div>
 
@@ -230,13 +230,13 @@
         <div>
           <h3 class="border-b border-boong-stone pb-4 font-boong-serif text-3xl text-boong-ink">{% trans "The Journey" %}</h3>
           <p class="mt-5 leading-relaxed text-boong-ink/70">
-            {% trans "Boong was created as a place where authentic Asian flavors meet the calm rhythm of Prague. The food is personal: recipes, memory, and hospitality brought together at one table." %}
+            {% trans "Boong grew from a wish to bring the Vietnamese food we know and love to Vinohrady. Every dish carries a little of home: family recipes, shared memories, and the joy of welcoming people to our table." %}
           </p>
         </div>
         <div>
           <h3 class="border-b border-boong-stone pb-4 font-boong-serif text-3xl text-boong-ink">{% trans "The Promise" %}</h3>
           <p class="mt-5 leading-relaxed text-boong-ink/70">
-            {% trans "Every guest should feel welcome, relaxed, and cared for. Our mission is simple: cook with honesty, serve with warmth, and leave people with a meal they remember." %}
+            {% trans "We want every guest to feel welcome and well cared for. Our promise is simple: cook honestly, serve warmly, and make every meal worth remembering." %}
           </p>
         </div>
       </div>
@@ -250,9 +250,9 @@
     <div class="flex items-center justify-center px-6 py-20 text-center md:px-12">
       <div class="reveal-up max-w-xl">
         <p class="mb-4 text-sm uppercase text-boong-crimson">{% trans "Atmosphere" %}</p>
-        <h2 class="font-boong-serif text-5xl leading-tight text-boong-ink md:text-6xl">{% trans "An atmosphere crafted for lingering." %}</h2>
+        <h2 class="font-boong-serif text-5xl leading-tight text-boong-ink md:text-6xl">{% trans "Made for unhurried moments." %}</h2>
         <p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-boong-ink/70">
-          {% trans "Soft lighting, a warm room, and the easy sound of a busy kitchen. Come for a quick lunch, stay for an evening with friends." %}
+          {% trans "Soft lighting, a welcoming room, and the gentle rhythm of a busy kitchen. Come for lunch, stay for an evening with friends." %}
         </p>
       </div>
     </div>
