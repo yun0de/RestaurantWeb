@@ -1066,7 +1066,7 @@ body {
 .footer-credit-link {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 6px;
   color: rgba(245, 243, 236, 0.72);
   text-decoration: none;
@@ -1088,7 +1088,6 @@ body {
 }
 
 .footer-credit-prefix {
-  margin-left: 23px;
   color: rgba(245, 243, 236, 0.5);
   font-size: 0.66rem;
   font-weight: 600;
