@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Boong Restaurant\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-29 17:06+0200\n"
+"POT-Creation-Date: 2026-08-04 23:42+0200\n"
 "PO-Revision-Date: 2026-04-29 00:00+0000\n"
 "Last-Translator: Codex\n"
 "Language-Team: Czech\n"
@@ -12,284 +12,280 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: api/templates/base.html:8
+#: backend/api/templates/base.html:8
 msgid "Boong Restaurant - Vinohrady"
 msgstr "Boong Restaurant - Vinohrady"
 
-#: api/templates/base.html:40
+#: backend/api/templates/base.html:40
 msgid "Home"
 msgstr "Domů"
 
-#: api/templates/base.html:40 api/templates/menu.html:11
+#: backend/api/templates/base.html:41 backend/api/templates/menu.html:12
 msgid "Our Menu"
 msgstr "Naše menu"
 
-#: api/templates/base.html:41
+#: backend/api/templates/base.html:42
 msgid "Family Story"
 msgstr "Rodinný příběh"
 
-#: api/templates/base.html:46
+#: backend/api/templates/base.html:45
+msgid "Admin"
+msgstr "Administrace"
+
+#: backend/api/templates/base.html:50
 msgid "Language switcher"
 msgstr "Přepínač jazyka"
 
-#: api/templates/base.html:52
+#: backend/api/templates/base.html:56 backend/api/templates/base.html:77
 msgid "Find Us"
 msgstr "Kde nás najdete"
 
-#: api/templates/base.html:65
+#: backend/api/templates/base.html:69
 msgid ""
-"Authentic Asian flavors, served with warmth in the heart of Vinohrady, "
-"Prague."
+"Vietnamese cooking, house-made noodles, and warm hospitality in the heart of "
+"Prague's Vinohrady."
 msgstr ""
-"Autentické asijské chutě podávané s vřelostí v srdci pražských Vinohrad."
+"Vietnamská kuchyně, domácí nudle a srdečná pohostinnost v srdci pražských "
+"Vinohrad."
 
-#: api/templates/base.html:73
-msgid "Visit Us"
-msgstr "Navštivte nás"
-
-#: api/templates/base.html:83
+#: backend/api/templates/base.html:85
 msgid "Open in Google Maps"
 msgstr "Otevřít v Google Maps"
 
-#: api/templates/base.html:88
+#: backend/api/templates/base.html:90
 msgid "Opening Hours"
 msgstr "Otevírací doba"
 
-#: api/templates/base.html:90
-msgid "Mon - Fri"
-msgstr "Po - Pá"
+#: backend/api/templates/base.html:92
+msgid "Call to Reserve"
+msgstr "Rezervovat telefonicky"
 
-#: api/templates/base.html:91
-msgid "Saturday"
-msgstr "Sobota"
+#: backend/api/templates/base.html:112
+msgid "Administrace"
+msgstr "Administrace"
 
-#: api/templates/base.html:92
-msgid "Sunday"
-msgstr "Neděle"
-
-#: api/templates/base.html:94
-msgid "Call for a Reservation"
-msgstr "Zavolat pro rezervaci"
-
-#: api/templates/home.html:15
+#: backend/api/templates/home.html:16
 msgid ""
-"A taste of <br> <span class=\"italic text-boong-crimson\">family,</span> "
-"deep <br> in the city."
+"Family recipes,<br> <span class=\"italic text-boong-crimson\">at the heart</"
+"span><br> of the city."
 msgstr ""
-"Chuť <br> <span class=\"italic text-boong-crimson\">rodiny,</span> uprostřed "
-"<br> města."
+"Rodinné recepty,<br> <span class=\"italic text-boong-crimson\">v srdci</"
+"span><br> města."
 
-#: api/templates/home.html:23
+#: backend/api/templates/home.html:24
 msgid ""
-"Intimate, authentic Asian dining crafted with fresh ingredients, slow "
-"recipes, and the kind of welcome that makes a table feel like home."
+"Vietnamese dishes made with fresh ingredients, noodles prepared in-house, "
+"slow-simmered broths, and the warmth of a family table."
 msgstr ""
-"Intimní a autentické asijské stolování z čerstvých surovin, pomalých receptů "
-"a pohostinnosti, díky které se u stolu cítíte jako doma."
+"Vietnamská jídla z čerstvých surovin, nudle připravované přímo u nás, pomalu "
+"tažené vývary a pohostinnost rodinného stolu."
 
-#: api/templates/home.html:28
-msgid "In-house"
-msgstr "U nás v kuchyni"
+#: backend/api/templates/home.html:29
+msgid "Made in-house"
+msgstr "Přímo u nás"
 
-#: api/templates/home.html:29 api/templates/home.html:62
-msgid "Home made fresh noodles"
-msgstr "Domácí čerstvé nudle"
+#: backend/api/templates/home.html:30
+msgid "Fresh noodles every day"
+msgstr "Každý den čerstvé nudle"
 
-#: api/templates/home.html:32
-msgid "Every day"
-msgstr "Každý den"
+#: backend/api/templates/home.html:33
+msgid "Slow-simmered"
+msgstr "Pomalu tažené"
 
-#: api/templates/home.html:33
-msgid "Fresh herbs & broth"
-msgstr "Čerstvé bylinky a vývar"
+#: backend/api/templates/home.html:34
+msgid "Broths with fresh herbs"
+msgstr "Vývary s čerstvými bylinkami"
 
-#: api/templates/home.html:36
+#: backend/api/templates/home.html:37
 msgid "Family"
 msgstr "Rodina"
 
-#: api/templates/home.html:37
+#: backend/api/templates/home.html:38
 msgid "Warm Vietnamese hospitality"
 msgstr "Vřelá vietnamská pohostinnost"
 
-#: api/templates/home.html:43
+#: backend/api/templates/home.html:44
 msgid "Explore Menu"
 msgstr "Prohlédnout menu"
 
-#: api/templates/home.html:47
+#: backend/api/templates/home.html:48
 msgid "Reserve a Table"
 msgstr "Rezervovat stůl"
 
-#: api/templates/home.html:81
-msgid "Signature bowls, home made noodles, vivid herbs, real steam."
-msgstr "Signature misky, domácí nudle, výrazné bylinky a opravdová pára."
+#: backend/api/templates/home.html:63
+msgid "Fresh noodles made in-house"
+msgstr "Čerstvé nudle připravované u nás"
 
-#: api/templates/home.html:97
+#: backend/api/templates/home.html:82
+msgid "House-made noodles, fragrant broths, fresh herbs, real steam."
+msgstr "Domácí nudle, voňavé vývary, čerstvé bylinky a opravdová pára."
+
+#: backend/api/templates/home.html:98
 msgid ""
 "Rooted in <br> <span class=\"italic text-boong-gold\">tradition,</span><br> "
-"served with grace."
+"served with warmth."
 msgstr ""
 "Zakořeněno v <br> <span class=\"italic text-boong-gold\">tradici,</span><br> "
-"podáváno s lehkostí."
+"podáváno s vřelostí."
 
-#: api/templates/home.html:104
+#: backend/api/templates/home.html:105
 msgid ""
-"We cook the food we grew up with: honest, generous, aromatic, and prepared "
-"with the calm patience real flavor needs."
+"We cook the Vietnamese food we grew up with: generous, aromatic, and made "
+"with the patience that brings every flavor to life."
 msgstr ""
-"Vaříme jídlo, na kterém jsme vyrostli: poctivé, štědré, voňavé a připravené "
-"s trpělivostí, kterou opravdová chuť potřebuje."
+"Vaříme vietnamská jídla, na kterých jsme vyrostli: vydatná, voňavá a "
+"připravovaná s trpělivostí, díky níž vynikne každá chuť."
 
-#: api/templates/home.html:111
-msgid "Authentic Recipes"
-msgstr "Autentické recepty"
+#: backend/api/templates/home.html:112
+msgid "Family Recipes"
+msgstr "Rodinné recepty"
 
-#: api/templates/home.html:112
+#: backend/api/templates/home.html:113
 msgid ""
-"Traditional dishes, familiar spices, and the kind of flavors that stay close "
-"to their roots."
+"Vietnamese dishes shaped by family tradition and the flavors we know by "
+"heart."
 msgstr ""
-"Tradiční jídla, známé koření a chutě, které zůstávají blízko svým kořenům."
+"Vietnamská jídla vycházející z rodinné tradice a chutí, které důvěrně známe."
 
-#: api/templates/home.html:116
-msgid "Fresh Ingredients"
-msgstr "Čerstvé suroviny"
+#: backend/api/templates/home.html:117
+msgid "Fresh, Every Day"
+msgstr "Každý den čerstvé"
 
-#: api/templates/home.html:117
+#: backend/api/templates/home.html:118
 msgid ""
-"Produce selected every morning, herbs kept bright, noodles prepared in-"
-"house, and sauces made with patience."
+"Fresh herbs and vegetables, noodles prepared in-house, and sauces made with "
+"time and care."
 msgstr ""
-"Suroviny vybírané každé ráno, svěží bylinky, nudle připravované přímo u nás "
-"a omáčky vařené s trpělivostí."
+"Čerstvé bylinky a zelenina, nudle připravované přímo u nás a omáčky, kterým "
+"dáváme čas i péči."
 
-#: api/templates/home.html:121
-msgid "Warm Hosting"
-msgstr "Vřelé přijetí"
+#: backend/api/templates/home.html:122
+msgid "A Warm Welcome"
+msgstr "Srdečné přijetí"
 
-#: api/templates/home.html:122
+#: backend/api/templates/home.html:123
 msgid ""
-"Service that feels relaxed and personal, whether you stop by for lunch or "
-"settle in for dinner."
+"Relaxed, personal service, whether you stop by for a quick lunch or stay for "
+"dinner."
 msgstr ""
-"Obsluha, která působí přirozeně a osobně, ať už přijdete na rychlý oběd, "
-"nebo zůstanete na večeři."
+"Přirozená a osobní obsluha, ať už přijdete na rychlý oběd, nebo zůstanete na "
+"večeři."
 
-#: api/templates/home.html:133
+#: backend/api/templates/home.html:134
 msgid "From the Kitchen"
 msgstr "Z naší kuchyně"
 
-#: api/templates/home.html:134
-msgid "The Signatures."
-msgstr "Naše speciality."
+#: backend/api/templates/home.html:135
+msgid "House Favorites."
+msgstr "Oblíbená jídla."
 
-#: api/templates/home.html:136
+#: backend/api/templates/home.html:137
 msgid "View Full Menu"
 msgstr "Zobrazit celé menu"
 
-#: api/templates/home.html:161
+#: backend/api/templates/home.html:162
 msgid "Discover"
 msgstr "Objevit"
 
-#: api/templates/home.html:180
+#: backend/api/templates/home.html:185
 msgid "No menu items found."
 msgstr "Nebyly nalezeny žádné položky menu."
 
-#: api/templates/home.html:190
+#: backend/api/templates/home.html:195
 msgid "Web Menu"
 msgstr "Webové menu"
 
-#: api/templates/home.html:191
-msgid "Clean and Scannable"
-msgstr "Přehledné a rychlé"
+#: backend/api/templates/home.html:196
+msgid "Quick to Browse"
+msgstr "Rychlé a přehledné"
 
-#: api/templates/home.html:198
+#: backend/api/templates/home.html:203
 msgid "Visual Menu"
 msgstr "Vizuální menu"
 
-#: api/templates/home.html:199
+#: backend/api/templates/home.html:204
 msgid "See the Dishes"
 msgstr "Podívejte se na jídla"
 
-#: api/templates/home.html:208
+#: backend/api/templates/home.html:213
 msgid "The Family Story"
 msgstr "Rodinný příběh"
 
-#: api/templates/home.html:210
-msgid "Two hearts,<br>one lineage."
-msgstr "Dvě srdce,<br>jedna tradice."
+#: backend/api/templates/home.html:215
+msgid "Two journeys,<br>one table."
+msgstr "Dvě cesty,<br>jeden stůl."
 
-#: api/templates/home.html:226
+#: backend/api/templates/home.html:231
 msgid "The Journey"
 msgstr "Naše cesta"
 
-#: api/templates/home.html:228
+#: backend/api/templates/home.html:233
 msgid ""
-"Boong was created as a place where authentic Asian flavors meet the calm "
-"rhythm of Prague. The food is personal: recipes, memory, and hospitality "
-"brought together at one table."
+"Boong grew from a wish to bring the Vietnamese food we know and love to "
+"Vinohrady. Every dish carries a little of home: family recipes, shared "
+"memories, and the joy of welcoming people to our table."
 msgstr ""
-"Boong vznikl jako místo, kde se autentické asijské chutě potkávají s klidným "
-"rytmem Prahy. Jídlo je osobní: recepty, vzpomínky a pohostinnost u jednoho "
-"stolu."
+"Boong vznikl z přání přinést na Vinohrady vietnamská jídla, která známe a "
+"milujeme. Každý talíř v sobě nese kousek domova: rodinné recepty, společné "
+"vzpomínky a radost z hostů u našeho stolu."
 
-#: api/templates/home.html:232
+#: backend/api/templates/home.html:237
 msgid "The Promise"
 msgstr "Náš slib"
 
-#: api/templates/home.html:234
+#: backend/api/templates/home.html:239
 msgid ""
-"Every guest should feel welcome, relaxed, and cared for. Our mission is "
-"simple: cook with honesty, serve with warmth, and leave people with a meal "
-"they remember."
+"We want every guest to feel welcome and well cared for. Our promise is "
+"simple: cook honestly, serve warmly, and make every meal worth remembering."
 msgstr ""
-"Každý host se má cítit vítaný, uvolněný a opečovaný. Naše mise je "
-"jednoduchá: vařit poctivě, servírovat s vřelostí a zanechat vzpomínku na "
-"jídlo, ke kterému se chcete vrátit."
+"Chceme, aby se u nás každý host cítil vítaný a v dobrých rukou. Náš slib je "
+"jednoduchý: vařit poctivě, obsluhovat srdečně a připravovat jídla, na která "
+"se nezapomíná."
 
-#: api/templates/home.html:247
+#: backend/api/templates/home.html:252
 msgid "Atmosphere"
 msgstr "Atmosféra"
 
-#: api/templates/home.html:248
-msgid "An atmosphere crafted for lingering."
-msgstr "Atmosféra stvořená pro posezení."
+#: backend/api/templates/home.html:253
+msgid "Made for unhurried moments."
+msgstr "Místo, kde není kam spěchat."
 
-#: api/templates/home.html:250
+#: backend/api/templates/home.html:255
 msgid ""
-"Soft lighting, a warm room, and the easy sound of a busy kitchen. Come for a "
-"quick lunch, stay for an evening with friends."
+"Soft lighting, a welcoming room, and the gentle rhythm of a busy kitchen. "
+"Come for lunch, stay for an evening with friends."
 msgstr ""
-"Jemné světlo, útulný prostor a příjemný ruch kuchyně. Přijďte na rychlý "
-"oběd, zůstaňte na večer s přáteli."
+"Tlumené světlo, příjemný prostor a živý rytmus kuchyně. Přijďte na oběd, "
+"zůstaňte na večer s přáteli."
 
-#: api/templates/menu.html:14
+#: backend/api/templates/menu.html:15
 msgid ""
-"Choose by craving,<br> <span class=\"italic text-boong-crimson\">then stay "
-"for more.</span>"
+"Follow your appetite,<br> <span class=\"italic text-boong-crimson\">stay for "
+"another bite.</span>"
 msgstr ""
-"Vyberte podle chuti,<br> <span class=\"italic text-boong-crimson\">a "
-"zůstaňte ještě chvíli.</span>"
+"Vyberte si podle chuti,<br> <span class=\"italic text-boong-crimson\">a pak "
+"ještě něco navíc.</span>"
 
-#: api/templates/menu.html:20
+#: backend/api/templates/menu.html:21
 msgid ""
-"Browse the clean web menu for speed, or open the visual menu when you want "
-"to eat with your eyes first."
+"Use the web menu for a quick overview, or browse the visual menu and choose "
+"with your eyes."
 msgstr ""
-"Pro rychlý výběr použijte přehledné webové menu, nebo otevřete vizuální "
-"menu, když chcete nejdřív jíst očima."
+"Pro rychlý přehled použijte webové menu. Ve vizuálním menu si můžete vybrat "
+"podle fotografií."
 
-#: api/templates/menu.html:27 api/templates/menu.html:38
+#: backend/api/templates/menu.html:28 backend/api/templates/menu.html:39
 msgid "Visual menu"
 msgstr "Vizuální menu"
 
-#: api/templates/menu.html:28
+#: backend/api/templates/menu.html:29
 msgid "Vietnamese favorites"
-msgstr "Vietnamské oblíbené"
+msgstr "Oblíbená vietnamská jídla"
 
-#: api/templates/menu.html:35
+#: backend/api/templates/menu.html:36
 msgid "Web menu"
 msgstr "Webové menu"
 
-#: api/templates/menu.html:79
+#: backend/api/templates/menu.html:80
 msgid "No menu items available."
 msgstr "Menu zatím neobsahuje žádné položky."

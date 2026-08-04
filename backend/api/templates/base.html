@@ -63,7 +63,7 @@
   <div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 pb-16 md:grid-cols-3 md:px-10 lg:px-12">
     <div>
       <a href="{% url 'home' %}" class="mb-6 block font-boong-serif text-4xl font-semibold">BOONG.</a>
-      <p class="max-w-sm text-boong-ivory/60">{% trans "Authentic Asian flavors, served with warmth in the heart of Vinohrady, Prague." %}</p>
+      <p class="max-w-sm text-boong-ivory/60">{% trans "Vietnamese cooking, house-made noodles, and warm hospitality in the heart of Prague's Vinohrady." %}</p>
       <div class="mt-8 flex gap-4">
         <a href="https://www.facebook.com/boongrestaurant.cz/" target="_blank" rel="noopener" class="footer-social">Fb</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="footer-social">Ig</a>
@@ -71,7 +71,7 @@
     </div>
 
     <div>
-      <h3 class="footer-kicker">{% trans "Visit Us" %}</h3>
+      <h3 class="footer-kicker">{% trans "Find Us" %}</h3>
       <p class="mt-6 leading-relaxed text-boong-ivory/80">
         <strong class="font-medium text-boong-ivory">Boong Restaurant</strong><br>
         {{ site_address|linebreaksbr }}
@@ -86,11 +86,29 @@
     <div>
       <h3 class="footer-kicker">{% trans "Opening Hours" %}</h3>
       <div class="mt-6 leading-relaxed text-boong-ivory/75">{{ site_opening_hours|linebreaksbr }}</div>
-      <a href="tel:{{ site_contact_phone_href }}" class="mt-8 block bg-boong-ivory px-6 py-3 text-center text-sm uppercase text-boong-ink transition hover:bg-boong-gold">{% trans "Call for a Reservation" %}</a>
+      <a href="tel:{{ site_contact_phone_href }}" class="mt-8 block bg-boong-ivory px-6 py-3 text-center text-sm uppercase text-boong-ink transition hover:bg-boong-gold">{% trans "Call to Reserve" %}</a>
     </div>
   </div>
-  <div class="mx-auto max-w-[1400px] border-t border-boong-ivory/10 px-6 py-8 text-xs uppercase text-boong-ivory/40 md:px-10 lg:px-12">
-    © 2026 Boong Restaurant. All rights reserved.
+  <div class="footer-bottom mx-auto flex max-w-[1400px] flex-col items-center gap-4 border-t border-boong-ivory/10 px-6 py-8 text-xs text-boong-ivory/40 md:flex-row md:items-start md:justify-between md:px-10 lg:px-12">
+    <div class="uppercase">© 2026 Boong Restaurant. All rights reserved.</div>
+    <div class="footer-credit">
+      <a
+        href="https://www.superhostem.cz"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-credit-link"
+        aria-label="Created by Quang from Superhostem.cz"
+      >
+        <span class="footer-credit-prefix">Created by Quang from</span>
+        <span class="footer-credit-brand">
+          <img src="{% static 'img/superhostem-logo.svg' %}" alt="" class="footer-credit-logo">
+          <span>Superhostem.cz</span>
+        </span>
+      </a>
+      {% if request.user.is_authenticated %}
+        <a href="{% url 'owner_dashboard' %}" class="footer-admin-link">{% trans "Administrace" %}</a>
+      {% endif %}
+    </div>
   </div>
 </footer>
 
