@@ -112,30 +112,6 @@
   </div>
 </footer>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const header = document.getElementById('site-header');
-  const revealItems = document.querySelectorAll('.reveal-up');
-
-  function updateHeader() {
-    header.classList.toggle('is-scrolled', window.scrollY > 40);
-  }
-
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealItems.forEach((item) => observer.observe(item));
-});
-</script>
-{% include "partials/smooth_scroll.js" %}
-{% include "partials/intersection_obs.js" %}
+<script src="{% static 'js/site.js' %}" defer></script>
 </body>
 </html>

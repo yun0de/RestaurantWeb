@@ -3,8 +3,11 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.contrib.auth.models import Group
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from .forms import (
@@ -14,13 +17,16 @@ from .forms import (
     OwnerUserCreationForm,
     RestaurantSettingsForm,
 )
-from .models import MenuItem, Restaurant
+from .models import MenuItem
 from .owner_access import OWNER_GROUP_NAME, is_owner_user, owner_required
 from .site_context import get_or_create_primary_restaurant
 
 
 def superuser_required(view_func):
-    return user_passes_test(lambda user: user.is_active and user.is_superuser, login_url="login")(view_func)
+    protected_view = user_passes_test(
+        lambda user: user.is_active and user.is_superuser, login_url="login"
+    )(view_func)
+    return never_cache(protected_view)
 
 
 class OwnerLoginView(LoginView):
@@ -38,6 +44,7 @@ class OwnerLogoutView(LogoutView):
     next_page = "home"
 
 
+@method_decorator(never_cache, name="dispatch")
 class OwnerPasswordChangeView(PasswordChangeView):
     template_name = "owner/password.html"
     success_url = reverse_lazy("owner_account")
@@ -55,6 +62,7 @@ class OwnerPasswordChangeView(PasswordChangeView):
 
 
 @login_required
+@never_cache
 def owner_forbidden(request):
     return render(request, "owner/forbidden.html", status=403)
 
@@ -71,8 +79,9 @@ def owner_dashboard(request):
     else:
         form = RestaurantSettingsForm(instance=restaurant)
 
-    featured_count = MenuItem.objects.filter(is_active=True, is_featured=True).count()
-    inactive_count = MenuItem.objects.filter(is_active=False).count()
+    restaurant_items = MenuItem.objects.filter(category__restaurant=restaurant)
+    featured_count = restaurant_items.filter(is_active=True, is_featured=True).count()
+    inactive_count = restaurant_items.filter(is_active=False).count()
     return render(
         request,
         "owner/dashboard.html",
@@ -86,8 +95,12 @@ def owner_dashboard(request):
 
 @owner_required
 def owner_menu_list(request):
-    items = MenuItem.objects.select_related("category").prefetch_related("variants").order_by(
-        "category__name", "sort_order", "id"
+    restaurant = get_or_create_primary_restaurant()
+    items = (
+        MenuItem.objects.filter(category__restaurant=restaurant)
+        .select_related("category")
+        .prefetch_related("variants")
+        .order_by("category__name", "sort_order", "id")
     )
     return render(request, "owner/menu_list.html", {"items": items})
 
@@ -100,9 +113,10 @@ def owner_menu_create(request):
         form = MenuItemForm(request.POST, request.FILES, instance=item, restaurant=restaurant)
         formset = MenuItemVariantFormSet(request.POST, instance=item)
         if form.is_valid() and formset.is_valid():
-            item = form.save()
-            formset.instance = item
-            formset.save()
+            with transaction.atomic():
+                item = form.save()
+                formset.instance = item
+                formset.save()
             messages.success(request, "Menu item created.")
             return redirect("owner_menu")
     else:
@@ -114,13 +128,14 @@ def owner_menu_create(request):
 @owner_required
 def owner_menu_edit(request, item_id):
     restaurant = get_or_create_primary_restaurant()
-    item = get_object_or_404(MenuItem, pk=item_id)
+    item = get_object_or_404(MenuItem, pk=item_id, category__restaurant=restaurant)
     if request.method == "POST":
         form = MenuItemForm(request.POST, request.FILES, instance=item, restaurant=restaurant)
         formset = MenuItemVariantFormSet(request.POST, instance=item)
         if form.is_valid() and formset.is_valid():
-            item = form.save()
-            formset.save()
+            with transaction.atomic():
+                item = form.save()
+                formset.save()
             messages.success(request, "Menu item saved.")
             return redirect("owner_menu")
     else:
@@ -131,7 +146,8 @@ def owner_menu_edit(request, item_id):
 
 @owner_required
 def owner_menu_delete(request, item_id):
-    item = get_object_or_404(MenuItem, pk=item_id)
+    restaurant = get_or_create_primary_restaurant()
+    item = get_object_or_404(MenuItem, pk=item_id, category__restaurant=restaurant)
     if request.method == "POST":
         item.delete()
         messages.success(request, "Menu item deleted.")
@@ -142,7 +158,8 @@ def owner_menu_delete(request, item_id):
 @owner_required
 @require_POST
 def owner_menu_toggle_active(request, item_id):
-    item = get_object_or_404(MenuItem, pk=item_id)
+    restaurant = get_or_create_primary_restaurant()
+    item = get_object_or_404(MenuItem, pk=item_id, category__restaurant=restaurant)
     item.is_active = not item.is_active
     item.save(update_fields=["is_active"])
     return redirect("owner_menu")
@@ -168,6 +185,7 @@ def owner_user_create(request):
         if form.is_valid():
             user = form.save(commit=False)
             user.is_staff = False
+            user.is_superuser = False
             user.save()
             owner_group, _ = Group.objects.get_or_create(name=OWNER_GROUP_NAME)
             user.groups.add(owner_group)

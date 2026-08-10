@@ -1,11 +1,14 @@
 from django.db.models import Prefetch
-from django.shortcuts import render, get_object_or_404
-from .models import Restaurant, MenuItem, MenuCategory
+from django.shortcuts import render
+
+from .models import MenuCategory, MenuItem
+from .site_context import get_primary_restaurant
 
 def home(request):
+    restaurant = get_primary_restaurant()
     featured_items = (
         MenuItem.objects
-        .filter(is_active=True, is_featured=True)
+        .filter(category__restaurant=restaurant, is_active=True, is_featured=True)
         .prefetch_related("variants")
         .order_by("sort_order", "id")[:6]
     )
@@ -22,10 +25,13 @@ def reservations(request):
 
 
 def menu_page(request):
-    ordered_items = MenuItem.objects.filter(is_active=True).prefetch_related("variants").order_by("sort_order", "id")
+    restaurant = get_primary_restaurant()
+    ordered_items = MenuItem.objects.filter(
+        category__restaurant=restaurant, is_active=True
+    ).prefetch_related("variants").order_by("sort_order", "id")
     categories = MenuCategory.objects.prefetch_related(
         Prefetch("items", queryset=ordered_items)
-    ).all()
+    ).filter(restaurant=restaurant)
     return render(request, "menu.html", {
         "categories": categories
     })

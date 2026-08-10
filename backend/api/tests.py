@@ -1,12 +1,21 @@
+from io import BytesIO
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
+from PIL import Image
 
 from .models import MenuCategory, MenuItem, Restaurant
 from .owner_access import OWNER_GROUP_NAME
 from .site_context import get_or_create_primary_restaurant
+
+
+def test_image(name="dish.png"):
+    output = BytesIO()
+    Image.new("RGB", (2, 2), color="white").save(output, format="PNG")
+    return SimpleUploadedFile(name, output.getvalue(), content_type="image/png")
 
 
 class OwnerPanelTests(TestCase):
@@ -149,11 +158,7 @@ class OwnerPanelTests(TestCase):
 
     def test_owner_menu_crud_and_active_toggle(self):
         self.client.force_login(self.owner)
-        upload = SimpleUploadedFile(
-            "dish.gif",
-            b"GIF87a\x01\x00\x01\x00\x80\x01\x00\x00\x00\x00\xff\xff\xff,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;",
-            content_type="image/gif",
-        )
+        upload = test_image()
         response = self.client.post(
             reverse("owner_menu_create"),
             {
@@ -191,3 +196,86 @@ class OwnerPanelTests(TestCase):
         response = self.client.post(reverse("owner_menu_delete", args=[item.id]))
         self.assertEqual(response.status_code, 302)
         self.assertFalse(MenuItem.objects.filter(id=item.id).exists())
+
+    def test_owner_cannot_access_another_restaurants_items(self):
+        other_restaurant = Restaurant.objects.create(
+            name="Other Restaurant",
+            address="Other Address",
+            contact_email="other@example.com",
+            contact_phone="+420 000 000 000",
+        )
+        other_category = MenuCategory.objects.create(restaurant=other_restaurant, name="Private")
+        other_item = MenuItem.objects.create(category=other_category, name="Other Dish")
+        self.client.force_login(self.owner)
+
+        self.assertEqual(
+            self.client.get(reverse("owner_menu_edit", args=[other_item.id])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse("owner_menu_toggle_active", args=[other_item.id])).status_code,
+            404,
+        )
+        self.assertNotContains(self.client.get(reverse("owner_menu")), "Other Dish")
+
+    def test_public_menu_data_is_escaped_and_csp_blocks_inline_scripts(self):
+        self.active_item.description = '<img src=x onerror="alert(1)">'
+        self.active_item.save(update_fields=["description"])
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;")
+        self.assertNotContains(response, 'data-description="<img')
+        self.assertEqual(response["Content-Security-Policy"].split("; ")[8], "script-src 'self'")
+
+    def test_owner_pages_are_not_cached_and_mutations_require_csrf(self):
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse("owner_dashboard"))
+        self.assertIn("no-cache", response["Cache-Control"])
+
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.owner)
+        response = csrf_client.post(reverse("owner_menu_toggle_active", args=[self.active_item.id]))
+        self.assertEqual(response.status_code, 403)
+
+    def test_rejects_disguised_or_unsupported_image_upload(self):
+        self.client.force_login(self.owner)
+        upload = SimpleUploadedFile(
+            "dish.svg",
+            b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+            content_type="image/svg+xml",
+        )
+        response = self.client.post(
+            reverse("owner_menu_create"),
+            {
+                "category": self.category.id,
+                "name": "Unsafe Dish",
+                "price": "199.00",
+                "photo": upload,
+                "sort_order": "10",
+                "is_active": "on",
+                "variants-TOTAL_FORMS": "1",
+                "variants-INITIAL_FORMS": "0",
+                "variants-MIN_NUM_FORMS": "0",
+                "variants-MAX_NUM_FORMS": "20",
+                "variants-0-name": "",
+                "variants-0-price": "",
+                "variants-0-sort_order": "",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(MenuItem.objects.filter(name="Unsafe Dish").exists())
+
+    def test_owner_email_must_be_unique(self):
+        self.client.force_login(self.superuser)
+        response = self.client.post(
+            reverse("owner_user_create"),
+            {
+                "username": "duplicate-email",
+                "email": "OWNER@example.com",
+                "password1": "NewOwnerPass12345!",
+                "password2": "NewOwnerPass12345!",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(get_user_model().objects.filter(username="duplicate-email").exists())
