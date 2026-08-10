@@ -1,5 +1,7 @@
 from django.db import models
 
+from .validators import validate_image_upload
+
 class Restaurant(models.Model):
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
@@ -8,7 +10,9 @@ class Restaurant(models.Model):
     opening_hours_text_cs = models.TextField(blank=True)
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=40, blank=True)
-    cover_image = models.ImageField(upload_to='restaurants/', null=True, blank=True)
+    cover_image = models.ImageField(
+        upload_to='restaurants/', validators=[validate_image_upload], null=True, blank=True
+    )
 
     def __str__(self):
         return self.name
@@ -27,7 +31,9 @@ class MenuItem(models.Model):
     description_alternative = models.TextField(blank=True)
     sort_order = models.PositiveIntegerField(default=0)
     price = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
-    photo = models.ImageField(upload_to='menu_items/', null=True, blank=True)
+    photo = models.ImageField(
+        upload_to='menu_items/', validators=[validate_image_upload], null=True, blank=True
+    )
     is_active = models.BooleanField(default=True)
     is_featured = models.BooleanField(default=False)
 

@@ -13,11 +13,24 @@ class OwnerUserCreationForm(UserCreationForm):
         model = get_user_model()
         fields = ("username", "email", "password1", "password2")
 
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if get_user_model().objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("An account with this email already exists.")
+        return email
+
 
 class AccountUpdateForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
         fields = ("email",)
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        users = get_user_model().objects.filter(email__iexact=email).exclude(pk=self.instance.pk)
+        if users.exists():
+            raise forms.ValidationError("An account with this email already exists.")
+        return email
 
 
 class RestaurantSettingsForm(forms.ModelForm):
@@ -141,5 +154,7 @@ MenuItemVariantFormSet = inlineformset_factory(
     form=MenuItemVariantForm,
     fields=("name", "price", "sort_order"),
     extra=1,
+    max_num=20,
+    validate_max=True,
     can_delete=True,
 )

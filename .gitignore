@@ -29,5 +29,8 @@ dist/
 .env.*.local
 
 .env
+backend/backup_data.json
+backend/github
+backend/github.pub
 .aidesigner/*
 !.aidesigner/.gitkeep

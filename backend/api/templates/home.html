@@ -145,10 +145,10 @@
                 type="button"
                 class="modal-open block w-full text-left"
                 aria-label="View {{ item.name }}"
-                data-title="{% if LANGUAGE_CODE == 'cs' and item.name_alternative %}{{ item.name_alternative|escapejs }}{% else %}{{ item.name|escapejs }}{% endif %}"
-                data-description="{% if LANGUAGE_CODE == 'cs' and item.description_alternative %}{{ item.description_alternative|escapejs }}{% else %}{{ item.description|default:''|escapejs }}{% endif %}"
-                data-price="{% if item.price_summary %}{{ item.price_summary|escapejs }}{% endif %}"
-                data-variants="{% for variant in item.variants.all %}{{ variant.name|escapejs }}|{{ variant.formatted_price|escapejs }}{% if not forloop.last %};{% endif %}{% endfor %}"
+                data-title="{% if LANGUAGE_CODE == 'cs' and item.name_alternative %}{{ item.name_alternative }}{% else %}{{ item.name }}{% endif %}"
+                data-description="{% if LANGUAGE_CODE == 'cs' and item.description_alternative %}{{ item.description_alternative }}{% else %}{{ item.description|default:'' }}{% endif %}"
+                data-price="{% if item.price_summary %}{{ item.price_summary }}{% endif %}"
+                data-variants="{% for variant in item.variants.all %}{{ variant.name }}|{{ variant.formatted_price }}{% if not forloop.last %};{% endif %}{% endfor %}"
                 data-image="{% if item.photo %}{{ item.photo.url }}{% else %}{% static 'img/menu-1.jpg' %}{% endif %}"
               >
                 <span class="image-zoom-container relative mb-6 block aspect-[4/5] overflow-hidden border border-boong-stone bg-boong-stone/40">
