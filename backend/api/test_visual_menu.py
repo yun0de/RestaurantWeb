@@ -1,11 +1,19 @@
 import tempfile
+from io import BytesIO
 
 from django.contrib.auth.models import Group, User
 from django.test import TestCase
 from django.urls import reverse
+from django.core.files.uploadedfile import SimpleUploadedFile
+from PIL import Image
 
-from .tests import test_image
 from .site_context import get_or_create_primary_restaurant
+
+
+def test_image():
+    output = BytesIO()
+    Image.new("RGB", (4, 4), "white").save(output, "PNG")
+    return SimpleUploadedFile("menu.png", output.getvalue(), content_type="image/png")
 
 
 class VisualMenuTests(TestCase):
