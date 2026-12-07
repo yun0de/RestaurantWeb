@@ -6,7 +6,10 @@
     <p class="owner-kicker">Menu</p>
     <h1>Menu items</h1>
   </div>
-  <a href="{% url 'owner_menu_create' %}" class="owner-primary owner-link-button">New item</a>
+  <div class="owner-actions">
+    <a href="{% url 'visual_menu_editor' %}" class="owner-secondary">Visual menu images</a>
+    <a href="{% url 'owner_menu_create' %}" class="owner-primary owner-link-button">New item</a>
+  </div>
 </div>
 
 <div class="owner-card owner-table-wrap">

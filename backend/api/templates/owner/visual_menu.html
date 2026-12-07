@@ -1,0 +1,15 @@
+{% extends "owner/base_owner.html" %}
+{% load static %}
+{% block owner_content %}
+<div class="owner-page-heading"><h1>Visual menu images</h1>
+  <a class="owner-secondary" href="{% url 'menu' %}#menu-pdf">View public menu</a></div>
+<form id="visual-editor" class="owner-card owner-form-grid" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div>{{ form.page.as_field_group }}</div>
+  <div>{{ form.image.as_field_group }}<small>JPG, PNG or WebP, up to 5 MB.</small></div>
+  <figure><figcaption id="preview-label">Published page</figcaption><img id="menu-preview" width="300" alt="Selected menu page" src="{{ pages.0.url }}"></figure>
+  <div><button class="owner-primary" type="submit">Publish page</button><p role="status"></p></div>
+</form>
+{{ pages|json_script:"visual-pages" }}
+<script defer src="{% static 'js/visual-editor.js' %}"></script>
+{% endblock %}

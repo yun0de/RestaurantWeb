@@ -3,8 +3,10 @@ from django.urls import path,include
 from . import views
 from . import owner_views
 from . import team_views
+from . import visual_menu
 
 urlpatterns = [
+    path("owner/menu/images/", visual_menu.editor, name="visual_menu_editor"),
     path("", views.home, name="home"),      # optional if you route home elsewhere
     path("login/", owner_views.OwnerLoginView.as_view(), name="login"),
     path("logout/", owner_views.OwnerLogoutView.as_view(), name="logout"),

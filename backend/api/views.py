@@ -2,6 +2,7 @@ from django.db.models import Prefetch
 from django.shortcuts import render
 
 from .models import MenuCategory, MenuItem
+from .visual_menu import menu_pages
 from .site_context import get_primary_restaurant
 
 def home(request):
@@ -33,5 +34,5 @@ def menu_page(request):
         Prefetch("items", queryset=ordered_items)
     ).filter(restaurant=restaurant)
     return render(request, "menu.html", {
-        "categories": categories
+        "categories": categories, "visual_pages": menu_pages(restaurant),
     })
