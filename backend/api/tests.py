@@ -114,6 +114,43 @@ class OwnerPanelTests(TestCase):
         self.assertContains(menu_response, "Visible Pho")
         self.assertNotContains(menu_response, "Hidden Pho")
 
+    def test_team_lifecycle_and_permissions_in_an_active_session(self):
+        self.client.force_login(self.owner)
+        details = {"username": "editor", "email": "editor@example.org"}
+        temporary = "Friday lemon table"
+        personal = "Apricot winter picnic"
+        result = self.client.post(reverse("team_create"), dict(details, initial_password=temporary, edit_menu="on"))
+        self.assertRedirects(result, reverse("team_users"))
+        member = get_user_model().objects.get(username="editor")
+        employee = Client()
+        self.assertRedirects(employee.post(reverse("login"), {"username": "editor", "password": temporary}),
+                             reverse("owner_password"))
+        self.assertRedirects(employee.get(reverse("owner_menu")), reverse("owner_password"))
+        passwords = {"old_password": temporary, "new_password1": personal, "new_password2": personal}
+        self.assertRedirects(employee.post(reverse("owner_password"), passwords), reverse("owner_account"))
+        self.assertEqual(employee.get(reverse("owner_menu")).status_code, 200)
+        self.assertEqual(employee.post(reverse("owner_dashboard"), {}).status_code, 403)
+        self.assertEqual(employee.get(reverse("team_users")).status_code, 403)
+        self.assertEqual(employee.post(reverse("team_create"), details).status_code, 403)
+        self.assertNotEqual(employee.get(reverse("admin:index")).status_code, 200)
+        self.assertRedirects(self.client.post(reverse("team_edit", args=[member.pk]), dict(details, edit_footer="on")),
+                             reverse("team_users"))
+        self.assertEqual(employee.get(reverse("owner_dashboard")).status_code, 200)
+        for route in ("owner_menu_delete", "owner_menu_edit", "owner_menu_toggle_active"):
+            self.assertEqual(employee.post(reverse(route, args=[self.active_item.pk])).status_code, 403)
+        self.assertEqual(employee.post(reverse("owner_menu_create")).status_code, 403)
+        delete = reverse("team_delete", args=[member.pk])
+        self.assertEqual(self.client.get(delete).status_code, 200)
+        self.assertRedirects(self.client.post(delete), reverse("team_users"))
+        self.assertFalse(get_user_model().objects.filter(pk=member.pk).exists())
+        self.assertIn(reverse("login"), employee.get(reverse("owner_account"))["Location"])
+
+    def test_team_management_excludes_privileged_accounts(self):
+        self.client.force_login(self.owner)
+        for target in (self.superuser, self.owner, self.regular):
+            for route in ("team_edit", "team_delete"):
+                self.assertEqual(self.client.post(reverse(route, args=[target.pk])).status_code, 404)
+
     def test_inactive_signature_does_not_show_on_homepage(self):
         self.active_item.is_active = False
         self.active_item.save(update_fields=["is_active"])

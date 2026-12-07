@@ -1,0 +1,18 @@
+{% extends "owner/base_owner.html" %}
+{% block owner_content %}
+<div class="owner-page-heading"><h1>{% if member %}Edit {{ member.username }}{% else %}Add user{% endif %}</h1>
+  <a class="owner-secondary" href="{% url 'team_users' %}">Back to users</a></div>
+<form method="post" class="owner-card owner-form-grid">
+  {% csrf_token %}{{ form.non_field_errors }}
+  {% for field in form %}
+    {% if field.field.widget.input_type != 'checkbox' %}
+      <div>{{ field.as_field_group }}</div>
+    {% endif %}
+  {% endfor %}
+  <fieldset class="owner-form-wide"><legend>Permissions</legend>
+    <label class="owner-checkbox">{{ form.edit_footer }} {{ form.edit_footer.label }}</label>
+    <label class="owner-checkbox">{{ form.edit_menu }} {{ form.edit_menu.label }}</label>
+  </fieldset>
+  <button class="owner-primary" type="submit">{% if member %}Save changes{% else %}Create user{% endif %}</button>
+</form>
+{% endblock %}

@@ -23,10 +23,12 @@
   <div class="owner-form-wide">
     <h2>Price variants</h2>
     {{ formset.management_form }}
+    {{ formset.non_form_errors }}
     <div class="owner-variant-grid">
       {% for variant_form in formset %}
         <div class="owner-variant-row">
           {{ variant_form.id }}
+          {{ variant_form.non_field_errors }}
           {% for field in variant_form.visible_fields %}
             <label>
               {{ field.label }}

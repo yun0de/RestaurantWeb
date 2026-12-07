@@ -1522,6 +1522,16 @@ body {
   width: auto;
 }
 
+.owner-shell :focus-visible,
+.owner-login-page :focus-visible {
+  outline: 2px solid var(--boong-crimson);
+  outline-offset: 3px;
+}
+
+.owner-form-grid fieldset .owner-checkbox {
+  min-height: 44px;
+}
+
 .owner-primary,
 .owner-danger,
 .owner-secondary,

@@ -4,6 +4,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.contrib.auth.models import Group
 from django.db import transaction
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
@@ -18,7 +19,7 @@ from .forms import (
     RestaurantSettingsForm,
 )
 from .models import MenuItem
-from .owner_access import OWNER_GROUP_NAME, is_owner_user, owner_required
+from .owner_access import OWNER_GROUP_NAME, TEMP_PASSWORD, panel_context, owner_required, permission_required
 from .site_context import get_or_create_primary_restaurant
 
 
@@ -35,7 +36,10 @@ class OwnerLoginView(LoginView):
     redirect_authenticated_user = True
 
     def get_success_url(self):
-        if is_owner_user(self.request.user):
+        access = panel_context(self.request)["panel"]
+        if access.temporary and access.member:
+            return reverse_lazy("owner_password")
+        if access.member:
             return reverse_lazy("owner_dashboard")
         return reverse_lazy("owner_forbidden")
 
@@ -52,11 +56,16 @@ class OwnerPasswordChangeView(PasswordChangeView):
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             return redirect(f"{reverse('login')}?next={request.get_full_path()}")
-        if not is_owner_user(request.user):
+        if not panel_context(request)["panel"].member:
             return redirect("owner_forbidden")
         return super().dispatch(request, *args, **kwargs)
 
+    @transaction.atomic
     def form_valid(self, form):
+        if panel_context(self.request)["panel"].temporary and form.cleaned_data["old_password"] == form.cleaned_data["new_password1"]:
+            form.add_error("new_password1", "Choose a password different from your temporary password.")
+            return self.form_invalid(form)
+        self.request.user.groups.remove(*Group.objects.filter(name=TEMP_PASSWORD))
         messages.success(self.request, "Password updated.")
         return super().form_valid(form)
 
@@ -69,6 +78,11 @@ def owner_forbidden(request):
 
 @owner_required
 def owner_dashboard(request):
+    access = panel_context(request)["panel"]
+    if not access.footer:
+        if request.method != "GET":
+            raise PermissionDenied
+        return redirect("owner_menu" if access.menu else "owner_account")
     restaurant = get_or_create_primary_restaurant()
     if request.method == "POST":
         form = RestaurantSettingsForm(request.POST, request.FILES, instance=restaurant)
@@ -93,7 +107,7 @@ def owner_dashboard(request):
     )
 
 
-@owner_required
+@permission_required("menu")
 def owner_menu_list(request):
     restaurant = get_or_create_primary_restaurant()
     items = (
@@ -105,7 +119,7 @@ def owner_menu_list(request):
     return render(request, "owner/menu_list.html", {"items": items})
 
 
-@owner_required
+@permission_required("menu")
 def owner_menu_create(request):
     restaurant = get_or_create_primary_restaurant()
     item = MenuItem()
@@ -125,7 +139,7 @@ def owner_menu_create(request):
     return render(request, "owner/menu_form.html", {"form": form, "formset": formset, "item": item})
 
 
-@owner_required
+@permission_required("menu")
 def owner_menu_edit(request, item_id):
     restaurant = get_or_create_primary_restaurant()
     item = get_object_or_404(MenuItem, pk=item_id, category__restaurant=restaurant)
@@ -144,7 +158,7 @@ def owner_menu_edit(request, item_id):
     return render(request, "owner/menu_form.html", {"form": form, "formset": formset, "item": item})
 
 
-@owner_required
+@permission_required("menu")
 def owner_menu_delete(request, item_id):
     restaurant = get_or_create_primary_restaurant()
     item = get_object_or_404(MenuItem, pk=item_id, category__restaurant=restaurant)
@@ -155,7 +169,7 @@ def owner_menu_delete(request, item_id):
     return render(request, "owner/menu_confirm_delete.html", {"item": item})
 
 
-@owner_required
+@permission_required("menu")
 @require_POST
 def owner_menu_toggle_active(request, item_id):
     restaurant = get_or_create_primary_restaurant()

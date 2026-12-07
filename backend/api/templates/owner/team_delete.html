@@ -1,0 +1,10 @@
+{% extends "owner/base_owner.html" %}
+{% block owner_content %}
+<div class="owner-card owner-login-card"><h1>Delete {{ member.username }}?</h1>
+  <p>This permanently removes the account and its access to Boong.</p>
+  <form method="post" class="owner-delete-actions">{% csrf_token %}
+    <a href="{% url 'team_users' %}" class="owner-secondary">Cancel</a>
+    <button type="submit" class="owner-danger">Delete user</button>
+  </form>
+</div>
+{% endblock %}

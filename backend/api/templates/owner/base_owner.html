@@ -3,14 +3,17 @@
 {% block content %}
 <section class="owner-shell">
   <aside class="owner-sidebar">
-    <a href="{% url 'owner_dashboard' %}" class="owner-brand">BOONG Owner</a>
-    <nav class="owner-nav">
-      <a href="{% url 'owner_dashboard' %}">Settings</a>
-      <a href="{% url 'owner_menu' %}">Menu</a>
+    <a href="{% url 'owner_dashboard' %}" class="owner-brand">BOONG</a>
+    <nav class="owner-nav" aria-label="Website management">
+      {% if not panel.temporary %}
+      {% if panel.footer %}<a href="{% url 'owner_dashboard' %}">Footer settings</a>{% endif %}
+      {% if panel.menu %}<a href="{% url 'owner_menu' %}">Menu</a>{% endif %}
+      {% if panel.owner %}<a href="{% url 'team_users' %}">Users</a>{% endif %}
       <a href="{% url 'owner_account' %}">Account</a>
       {% if request.user.is_superuser %}
         <a href="{% url 'owner_user_create' %}">New Owner</a>
         <a href="{% url 'admin:index' %}">Django Admin</a>
+      {% endif %}
       {% endif %}
     </nav>
     <form action="{% url 'logout' %}" method="post">

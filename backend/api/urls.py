@@ -2,6 +2,7 @@
 from django.urls import path,include
 from . import views
 from . import owner_views
+from . import team_views
 
 urlpatterns = [
     path("", views.home, name="home"),      # optional if you route home elsewhere
@@ -18,5 +19,9 @@ urlpatterns = [
     path("owner/account/", owner_views.owner_account, name="owner_account"),
     path("owner/password/", owner_views.OwnerPasswordChangeView.as_view(), name="owner_password"),
     path("owner/users/new/", owner_views.owner_user_create, name="owner_user_create"),
+    path("owner/users/", team_views.user_list, name="team_users"),
+    path("owner/users/add/", team_views.user_form, name="team_create"),
+    path("owner/users/<int:pk>/edit/", team_views.user_form, name="team_edit"),
+    path("owner/users/<int:pk>/delete/", team_views.user_delete, name="team_delete"),
     path("reservations/", views.reservations, name="reservations"),
 ]

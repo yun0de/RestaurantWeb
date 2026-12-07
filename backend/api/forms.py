@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.password_validation import validate_password
 from django.forms import inlineformset_factory
 
 from .models import MenuCategory, MenuItem, MenuItemVariant, Restaurant
@@ -31,6 +32,35 @@ class AccountUpdateForm(forms.ModelForm):
         if users.exists():
             raise forms.ValidationError("An account with this email already exists.")
         return email
+
+
+class TeamUserForm(AccountUpdateForm):
+    email = forms.EmailField(widget=forms.EmailInput(attrs={"autocomplete": "email"}))
+    edit_footer = forms.BooleanField(required=False, label="Edit footer and contact details")
+    edit_menu = forms.BooleanField(required=False, label="Add, edit and delete menu items")
+    initial_password = forms.CharField(
+        label="Temporary password", strip=False, max_length=128,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+        help_text="Use a memorable passphrase of at least eight characters. The user will choose a new password at first login.",
+    )
+
+    class Meta(AccountUpdateForm.Meta):
+        fields = ("username", "email")
+        widgets = {"username": forms.TextInput(attrs={"autocomplete": "username", "autocapitalize": "none"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            del self.fields["initial_password"]
+
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get("initial_password")
+        if password:
+            try:
+                validate_password(password, self.instance)
+            except forms.ValidationError as error:
+                self.add_error("initial_password", error)
 
 
 class RestaurantSettingsForm(forms.ModelForm):
@@ -130,7 +160,7 @@ class MenuItemVariantForm(forms.ModelForm):
         raw_price = self.data.get(f"{prefix}-price", "")
         raw_sort_order = self.data.get(f"{prefix}-sort_order", "")
         raw_delete = self.data.get(f"{prefix}-DELETE", "")
-        if not any([raw_name, raw_price, raw_sort_order, raw_delete]):
+        if not self.instance.pk and not any([raw_name, raw_price, raw_delete]) and raw_sort_order in ("", "0"):
             return False
         return super().has_changed()
 
