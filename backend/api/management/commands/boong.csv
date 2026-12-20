@@ -1,0 +1,141 @@
+category,category_cs,previous,name,name_cs,description,description_cs,price,options
+Soups,Polévky,Miso Tofu,Miso Tofu,Miso Tofu,"Tofu, soy paste, wakame, spring onion, coriander","Tofu, sójová pasta, wakame, jarní cibulka, koriandr",79,
+Soups,Polévky,Miso Sake,Miso Sake,Miso Sake,"Salmon, soy paste, wakame, spring onion, coriander","Losos, sójová pasta, wakame, jarní cibulka, koriandr",95,
+Soups,Polévky,Tom Yang Gung,Tom Yang Gung,Tom Yang Gung,"Lemongrass, spring onion, mushrooms, courgette, coriander","Citronová tráva, jarní cibulka, houby, cuketa, koriandr",,Krevety / Shrimp=85|Kuřecí / Chicken=75
+Soups,Polévky,Tom Kha Gai,Tom Kha Gai,Tom Kha Gai,"Coconut milk, mushrooms, courgette, lemongrass, coriander, spring onion","Kokosové mléko, houby, cuketa, citronová tráva, koriandr, jarní cibulka",,Krevety / Shrimp=95|Kuřecí / Chicken=85
+Soups,Polévky,Pho Mini,Pho Mini,Pho Mini,"Vietnamese noodle soup, coriander, spring onion, 10-hour broth","Vietnamská nudlová polévka, koriandr, jarní cibulka, vývar tažený 10 hodin",,Hovězí / Beef=99|Kuřecí / Chicken=89
+Soups,Polévky,Pikantní polévka,Spicy soup,Pikantní polévka,Chicken and coriander,Kuřecí maso a koriandr,59,
+Salad,Saláty,Wakame Salát,Wakame salad,Wakame salát,"Seaweed, shrimp crackers","Mořské řasy, krevetové lupínky",139,
+Salad,Saláty,Kimchi Salát,Kimchi salad,Kimchi salát,"Chinese cabbage, carrot, spring onion, sesame","Pekingské zelí, mrkev, cibulka, sezam",139,
+Salad,Saláty,Sake avokádo,Avocado salad,Avokádový salát,"Avocado, mayonnaise, roe, sesame","Avokádo, majonéza, kaviár, sezam",,Losos / Salmon=199|Krevety tempura / Tempura shrimp=199
+Salad,Saláty,Mango salát s krevetami,Mango salad with shrimp,Mango salát s krevetami,"Lettuce, cucumber, carrot, onion, bell pepper, peanuts, shrimp crackers, sesame","Salát, okurka, mrkev, cibule, paprika, arašídy, krevetové lupínky, sezam",199,
+Salad,Saláty,Chicken salát,Chicken salad,Chicken salát,"Lettuce, cucumber, carrot, onion, bell pepper, peanuts, shrimp crackers, sesame","Salát, okurka, mrkev, cibule, paprika, arašídy, krevetové lupínky, sezam",175,
+Salad,Saláty,Edamame,Edamame,Edamame,Boiled soybeans,Vařené sójové boby,119,
+Apetizers,Předkrmy,Krevety Rolls,Shrimp rolls,Krevety rolls,"Battered shrimp, lettuce, cucumber, pepper, coriander, sesame, spicy sauce","Krevety v těstíčku, salát, okurka, paprika, koriandr, sezam, pikantní omáčka",199,
+Apetizers,Předkrmy,Ebi tempura salát 5ks,Ebi tempura with salad (5 pcs),Ebi tempura se salátem (5 ks),"Tempura shrimp, mixed salad, sauce","Krevety v tempuře, míchaný salát, omáčka",199,
+Apetizers,Předkrmy,Letní krevetový závitky 2ks,Shrimp summer rolls (2 pcs),Letní krevetové závitky (2 ks),"Shrimp, lettuce, egg, cucumber, rice noodles, coriander, sesame","Krevety, salát, vejce, okurka, rýžové nudle, koriandr, sezam",99,
+Apetizers,Předkrmy,Vietnamské závitky 2ks,Vietnamese rolls (2 pcs),Vietnamské závitky (2 ks),"Fried rolls with minced pork, vegetables, glass noodles, mushrooms and sauce","Smažené závitky s mletým vepřovým, zeleninou, skleněnými nudlemi, houbami a omáčkou",95,
+Apetizers,Předkrmy,Mini rolls 5ks,Mini rolls (5 pcs),Mini rolls (5 ks),"Fried vegetarian rolls, wheat flour","Smažené vegetariánské závitky, pšeničná mouka",95,
+Apetizers,Předkrmy,Gyoza,Gyoza,Gyoza,"Japanese dumplings, sesame and gyoza sauce","Japonské knedlíčky, sezam a omáčka gyoza",,"Kuřecí / Chicken (4 ks)=109|Krevety / Shrimp (4 ks)=115|Zelenina / Vegetables (4 ks)=99|Mix (kuřecí a krevety / chicken and shrimp, 8 ks)=189"
+Vietnamese food,Vietnamské jídlo,Pho Bo,Pho soup,Pho polévka,"Noodles, coriander, spring onion, bean sprouts, 10-hour broth","Nudle, koriandr, jarní cibulka, sójové klíčky, vývar tažený 10 hodin",,Kuřecí / Chicken=209|Hovězí / Beef=209
+Vietnamese food,Vietnamské jídlo,,Bun Thai soup,Bun Thai polévka,"Noodles, coriander, spring onion, bean sprouts, 10-hour broth, tom yum, chilli, lemongrass","Nudle, koriandr, jarní cibulka, sójové klíčky, vývar tažený 10 hodin, tom yum, chilli, citronová tráva",,Kuřecí / Chicken=225|Hovězí / Beef=235|Krevety / Shrimp=245
+Vietnamese food,Vietnamské jídlo,Pho Tai Lan,Pho Tai Lan,Pho Tai Lan,"Noodles, coriander, spring onion, bean sprouts, 10-hour broth, stir-fried beef","Nudle, koriandr, jarní cibulka, sójové klíčky, vývar tažený 10 hodin, restované hovězí",225,
+Vietnamese food,Vietnamské jídlo,Bun Bo Nam Bo,Bun Bo Nam Bo,Bun Bo Nam Bo,"Rice noodles, lettuce, peanuts, coriander, sesame, sauce, onion","Rýžové nudle, salát, arašídy, koriandr, sezam, omáčka, cibule",,"Kuřecí / Chicken=205|Hovězí / Beef=215|Tofu=199|Mix (hovězí, krevety, závitky / beef, shrimp, rolls)=235"
+Vietnamese food,Vietnamské jídlo,Bun Chả,Bun Cha,Bun Cha,"Rice noodles, lettuce, peanuts, coriander, sesame, sauce, grilled pork belly","Rýžové nudle, salát, arašídy, koriandr, sezam, omáčka, grilovaný bůček",215,
+Vietnamese food,Vietnamské jídlo,Bun Nem Vietnam,Bun Nem Vietnam,Bun Nem Vietnam,"Rice noodles, lettuce, peanuts, coriander, sesame, sauce, fried pork spring rolls, onion","Rýžové nudle, salát, arašídy, koriandr, sezam, omáčka, smažené vepřové závitky, cibule",209,
+"Noodles, Rice","Nudle, rýže",,Mien Tron,Mien Tron,"Vegetables, bean sprouts, coriander, Korean glass noodles, cucumber, fried onion, peanuts, Boong sauce","Zelenina, sójové klíčky, koriandr, korejské skleněné nudle, okurka, smažená cibule, arašídy, omáčka Boong",,Hovězí / Beef=255|Krevety / Shrimp=265
+"Noodles, Rice","Nudle, rýže",Pad Thai,Pad Thai,Pad Thai,"Vegetables, bean sprouts, coriander, rice noodles, tamarind sauce, egg, onion, peanuts","Zelenina, sójové klíčky, koriandr, rýžové nudle, tamarindová omáčka, vejce, cibule, arašídy",,Kuřecí / Chicken=209|Hovězí / Beef=219|Krevety / Shrimp=235|Tofu=205|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Udon Japonské,Japanese udon,Udon japonské,"Vegetables, bean sprouts, coriander, Japanese egg noodles","Zelenina, sójové klíčky, koriandr, japonské vaječné nudle",,Kuřecí / Chicken=209|Hovězí / Beef=219|Krevety / Shrimp=235|Tofu=205|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Domácí Thajské nudle,Homemade Thai noodles,Domácí Thajské nudle,"Vegetables, bean sprouts, coriander, Thai sauce","Zelenina, sójové klíčky, koriandr, thajská omáčka",,Kuřecí / Chicken=209|Hovězí / Beef=219|Krevety / Shrimp=235|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Pho Xao Vietnam,Pho Xao Vietnam,Pho Xao Vietnam,"Vegetables, bean sprouts, coriander, fried rice noodles, onion, Chin-su sauce","Zelenina, sójové klíčky, koriandr, smažené rýžové nudle, cibule, omáčka Chin-su",,Kuřecí / Chicken=205|Hovězí / Beef=215|Krevety / Shrimp=225
+"Noodles, Rice","Nudle, rýže",Domácí nudle Teriyaki,Homemade Teriyaki noodles,Domácí nudle Teriyaki,"Vegetables, bean sprouts, coriander, Teriyaki sauce, onion","Zelenina, sójové klíčky, koriandr, teriyaki omáčka, cibule",,Kuřecí / Chicken=209|Hovězí / Beef=219|Krevety / Shrimp=235|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Udon Teriyaki,Udon Teriyaki,Udon Teriyaki,"Vegetables, bean sprouts, coriander, sesame, teriyaki sauce","Zelenina, sójové klíčky, koriandr, sezam, teriyaki omáčka",,Kuřecí / Chicken=219|Hovězí / Beef=229|Krevety / Shrimp=239|Tofu=205|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Smažená rýže,Fried rice,Smažená rýže,"Vegetables, corn, onion, coriander","Zelenina, kukuřice, cibule, koriandr",,Kuřecí / Chicken=195|Hovězí / Beef=205|Krevety / Shrimp=215|Losos / Salmon=275|Kachna / Duck=265
+"Noodles, Rice","Nudle, rýže",Smažené skleněné nudle,Fried Korean glass noodles,Smažené korejské skleněné nudle,"Vegetables, bean sprouts, coriander, oyster sauce","Zelenina, sójové klíčky, koriandr, ústřicová omáčka",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255|Kachna / Duck=275
+"Noodles, Rice","Nudle, rýže",Korejské nudle / Korean noodle,Korean noodles,Korejské nudle,"Shin Ramyun soup, onion, vegetables, bean sprouts, coriander. Kimchi +20 Kč","Polévka Shin Ramyun, cibule, zelenina, sójové klíčky, koriandr. Kimchi +20 Kč",,Kuřecí / Chicken=205|Hovězí / Beef=209|Krevety / Shrimp=235|Tofu=199
+Specialities,Speciality,Ostré maso s citronovou trávou,Spicy meat with lemongrass,Ostré maso s citronovou trávou,"Vegetables, rice, coriander, sesame, chilli, bell pepper, lemongrass","Zelenina, rýže, koriandr, sezam, chilli, paprika, citronová tráva",,Kuřecí / Chicken=225|Hovězí / Beef=235|Krevety / Shrimp=245|Kachna / Duck=305
+Specialities,Speciality,,Grilled Chicken Rice,Grilled Chicken Rice,"Vegetables, rice, coriander, sesame, grilled chicken breast, choice of sauce","Zelenina, rýže, koriandr, sezam, grilovaná kuřecí prsa, omáčka dle výběru",,Teriyaki=265|Chilli s citronovou trávou / Chilli with lemongrass=265|Červené kari / Red curry=275|Žluté kari / Yellow curry=275
+Specialities,Speciality,Kung Pao Hong Kong,Kung Pao Hong Kong,Kung Pao Hong Kong,"Vegetables, rice, coriander, sesame, peanuts","Zelenina, rýže, koriandr, sezam, arašídy",,Kuřecí / Chicken=225|Hovězí / Beef=235|Kachna / Duck=305|Krevety / Shrimp=245
+Specialities,Speciality,Maso s Teriyaki,Teriyaki meat,Maso s Teriyaki,"Vegetables, rice, coriander, sesame, spring onion, bean sprouts, teriyaki sauce","Zelenina, rýže, koriandr, sezam, jarní cibulka, sójové klíčky, teriyaki omáčka",,Kuřecí / Chicken=235|Hovězí / Beef=245|Kachna / Duck=315|Tofu=225
+Thai Curry,Thai Kari,Červené Kari / Red Curry,Red curry,Červené kari,"Vegetables, rice, coriander, sesame, coconut milk, peanuts","Zelenina, rýže, koriandr, sezam, kokosové mléko, arašídy",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255|Kachna / Duck=305
+Thai Curry,Thai Kari,Žluté Kari / Yellow Curry,Yellow curry,Žluté kari,"Vegetables, rice, coriander, sesame, coconut milk, peanuts","Zelenina, rýže, koriandr, sezam, kokosové mléko, arašídy",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255|Kachna / Duck=305|Tofu=225
+Thai Curry,Thai Kari,Zelené Kari / Green Curry,Green curry,Zelené kari,"Vegetables, rice, coriander, sesame, coconut milk, peanuts","Zelenina, rýže, koriandr, sezam, kokosové mléko, arašídy",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255|Kachna / Duck=305
+Thai Curry,Thai Kari,Massaman Kari,Massaman curry,Massaman kari,"Carrot, potatoes, onion, rice, coriander, sesame, coconut milk, peanuts","Mrkev, brambory, cibule, rýže, koriandr, sezam, kokosové mléko, arašídy",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255|Kachna / Duck=305|Tofu=225
+Hot Fondue,Horké Fondue,Kachna Fondue,Hoisin Fondue,Hoisin Fondue,"Vegetables, coriander, onion, Hoisin sauce","Zelenina, koriandr, cibule, omáčka Hoisin",,Kuřecí panko / Panko chicken=275|Hovězí / Beef=275|Kachna / Duck=295
+Hot Fondue,Horké Fondue,Krevety Sate Fondue,Saté Fondue,Saté Fondue,"Vegetables, coriander, spring onion, Saté sauce","Zelenina, koriandr, jarní cibulka, omáčka Saté",,Kuřecí panko / Panko chicken=275|Hovězí / Beef=275|Krevety / Shrimp=295
+Hot Fondue,Horké Fondue,Losos Teriyaki Fondue,Teriyaki Fondue,Teriyaki Fondue,"Vegetables, coriander, onion, sesame, Teriyaki sauce","Zelenina, koriandr, cibule, sezam, omáčka Teriyaki",,Kuřecí panko / Panko chicken=275|Losos / Salmon=305
+Hot Fondue,Horké Fondue,Maso s tamarindem,Tamarind Fondue,Tamarind Fondue,"Vegetables, coriander, onion, bell pepper, Tamarind sauce","Zelenina, koriandr, cibule, paprika, omáčka Tamarind",,Kuřecí / Chicken=275|Hovězí / Beef=275|Kachna / Duck=295
+Japanese and Koreans specialities,Japonské a korejské speciality,Udon Tomkho,Udon Tomkha,Udon Tomkha,"Tom kha soup, coconut milk, udon, vegetables, bean sprouts, mushrooms, coriander, cream","Polévka Tom Kha, kokosové mléko, udon, zelenina, sójové klíčky, houby, koriandr, smetana",,Kuřecí / Chicken=245|Hovězí / Beef=255|Krevety / Shrimp=265
+Japanese and Koreans specialities,Japonské a korejské speciality,Žluté Ramen kari,Yellow curry ramen,Ramen na žlutém kari,"Coconut milk, cream, egg, seaweed, bean sprouts, coriander","Kokosové mléko, smetana, vejce, mořské řasy, sójové klíčky, koriandr",,Kuřecí / Chicken=255|Hovězí / Beef=265|Krevety / Shrimp=275
+Japanese and Koreans specialities,Japonské a korejské speciality,Červené Ramen kari,Red curry ramen,Ramen na červeném kari,"Coconut milk, cream, egg, seaweed, bean sprouts, coriander","Kokosové mléko, smetana, vejce, mořské řasy, sójové klíčky, koriandr",,Kuřecí / Chicken=255|Hovězí / Beef=265|Krevety / Shrimp=275
+Japanese and Koreans specialities,Japonské a korejské speciality,Bibimbap,Bibimbap,Bibimbap,"Rice, sesame oil, bean sprouts, fried egg, carrot, cucumber, peanuts, sesame, coriander, spicy Korean sauce, chilli powder","Rýže, sezamový olej, sójové klíčky, volské oko, mrkev, okurka, arašídy, sezam, koriandr, korejská pikantní omáčka, chilli prášek",,Hovězí / Beef=255|Krevety / Shrimp=265|Tofu=245
+Japanese and Koreans specialities,Japonské a korejské speciality,Com Rong Kimchi,Com Rang Kimchi,Com Rang Kimchi,"Fried rice, vegetables, fried egg, homemade kimchi, bean sprouts, coriander","Smažená rýže, zelenina, volské oko, domácí kimchi, sójové klíčky, koriandr",,Kuřecí / Chicken=235|Hovězí / Beef=245|Krevety / Shrimp=255
+Japanese and Koreans specialities,Japonské a korejské speciality,Kimchi Rice,Kimchi Rice,Kimchi Rice,"Kimchi soup with meat, onion, leek, bean sprouts, sesame, coriander and rice","Domácí kimchi v polévce, maso, cibulka, pórek, sójové klíčky, sezam, koriandr a rýže",,Kuřecí / Chicken=255|Hovězí / Beef=265|Krevety / Shrimp=275|Kachna / Duck=305
+Japanese and Koreans specialities,Japonské a korejské speciality,,Boong Grilled Chicken,Boong Grilled Chicken,"Fried battered chicken, coriander, sesame, sauce","Smažené obalované kuře, koriandr, sezam, omáčka",,Pad Thai=265|Domácí nudle Teriyaki / Homemade teriyaki noodles=265|Domácí thajské nudle / Homemade Thai noodles=265|Smažená rýže / Fried rice=255
+Japanese and Koreans specialities,Japonské a korejské speciality,,Boong Chicken Panko,Boong Chicken Panko,"Panko chicken, mixed vegetables, bamboo shoots, mushrooms, coriander, sauce","Kuře v panko strouhance, zelenina, bambus, houby, koriandr, omáčka",,Teriyaki=275|Chilli s citronovou trávou / Chilli with lemongrass=275|Červené kari / Red curry=285|Žluté kari / Yellow curry=285
+Side dish,Příloha,Rýže / Rice,Rice,Rýže,,,55,
+Side dish,Příloha,Rýžové nudle / Rice noodle,Rice noodles,Rýžové nudle,,,55,
+Desserts,Dezerty,Banh Ran,Banh Ran,Banh Ran,Sesame balls (2 pcs),Sezamové kuličky (2 ks),109,
+Desserts,Dezerty,Roti Paratha,Roti Paratha,Roti Paratha,Fried banana with condensed milk or chocolate,Smažený banán s kondenzovaným mlékem nebo čokoládou,109,
+Desserts,Dezerty,Mochi,Mochi,Mochi,Japanese rice cakes (3 pcs),Japonské koláčky (3 ks),109,
+Desserts,Dezerty,Zmrzlina / Icecream,Ice cream,Zmrzlina,Chocolate or strawberry,Čokoládová nebo jahodová,109,
+Sushi and Sashimi,Sushi a Sashimi,Sake,Sake sashimi,Sake sashimi,Salmon,Losos,,3 ks=169|6 ks=269
+Sushi and Sashimi,Sushi a Sashimi,Maguro,Maguro sashimi,Maguro sashimi,Tuna,Tuňák,,3 ks=179|6 ks=289
+Sushi and Sashimi,Sushi a Sashimi,Mix Sashimi (6ks),Mix Sashimi (6 ks),Mix Sashimi (6 ks),"Salmon, tuna","Losos, tuňák",279,
+Sushi and Sashimi,Sushi a Sashimi,Sake 2ks,Sake nigiri (2 ks),Sake nigiri (2 ks),Salmon,Losos,,Losos / Salmon=129|Flambovaný losos s omáčkou / Flambé salmon with sauce=139
+Sushi and Sashimi,Sushi a Sashimi,Maguro 2ks,Maguro nigiri (2 ks),Maguro nigiri (2 ks),Tuna,Tuňák,,Tuňák / Tuna=139|Flambovaný tuňák s omáčkou / Flambé tuna with sauce=149
+Sushi and Sashimi,Sushi a Sashimi,Ebi 2ks,Ebi nigiri (2 ks),Ebi nigiri (2 ks),Shrimp,Kreveta,119,
+Sushi and Sashimi,Sushi a Sashimi,Kani 2ks,Kani nigiri (2 ks),Kani nigiri (2 ks),Crab,Krab,109,
+Sushi and Sashimi,Sushi a Sashimi,Avokádo / Avocado 2ks,Avokádo nigiri (2 ks),Avokádo nigiri (2 ks),Avocado,Avokádo,109,
+Sushi and Sashimi,Sushi a Sashimi,Unagi 2ks,Unagi nigiri (2 ks),Unagi nigiri (2 ks),Eel,Úhoř,119,
+Sushi and Sashimi,Sushi a Sashimi,Sake Maki (8ks),Sake Maki (8ks),Sake Maki (8ks),Salmon,Losos,125,
+Sushi and Sashimi,Sushi a Sashimi,Maguro Maki (8ks),Maguro Maki (8ks),Maguro Maki (8ks),Tuna,Tuňák,135,
+Sushi and Sashimi,Sushi a Sashimi,Ebi Maki (8ks),Ebi Maki (8ks),Ebi Maki (8ks),Shrimp,Kreveta,125,
+Sushi and Sashimi,Sushi a Sashimi,Kani (8ks),Kani (8ks),Kani (8ks),Crab,Krab,115,
+Sushi and Sashimi,Sushi a Sashimi,Maki Vegge (8ks),Maki Vegge (8 ks),Maki Vegge (8 ks),"Avocado, cucumber or pickled radish","Avokádo, okurka nebo nakládaná ředkev",,Avo Maki=115|Kappa Maki=105|Oshinko Maki=105
+Sushi and Sashimi,Sushi a Sashimi,,California roll (10 ks),California roll (10 ks),"Avocado, cucumber, Philadelphia, mayonnaise, teriyaki and spicy sauce","Avokádo, okurka, sýr Philadelphia, majonéza, teriyaki a pálivá omáčka",,Losos / Salmon=359|Tuňák / Tuna=369|Krevety tempura / Tempura shrimp=359|Krab / Crab=349
+Sushi and Sashimi,Sushi a Sashimi,Sake Masago 8ks,Sake Masago 8ks,Sake Masago 8ks,"Salmon, roe, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Losos, kaviár, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",269,
+Sushi and Sashimi,Sushi a Sashimi,Maguro Masago 8ks,Maguro Masago 8ks,Maguro Masago 8ks,"Tuna, roe, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Tuňák, kaviár, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",279,
+Sushi and Sashimi,Sushi a Sashimi,Kani Masago 8ks,Kani Masago 8ks,Kani Masago 8ks,"Crab, roe, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krab, kaviár, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",249,
+Sushi and Sashimi,Sushi a Sashimi,Tempura Masago 8ks,Tempura Masago 8ks,Tempura Masago 8ks,"Battered shrimp, roe, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krevety v těstíčku, kaviár, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",259,
+Sushi and Sashimi,Sushi a Sashimi,Unagi Sesame 8ks,Unagi Masago 8ks,Unagi Masago 8ks,"Eel, cucumber, avocado, sesame, mayonnaise, cheese, teriyaki sauce","Úhoř, okurka, avokádo, sezam, majonéza, sýr, teriyaki omáčka",269,
+Sushi and Sashimi,Sushi a Sashimi,Veggie Sesame 8ks,Veggie Sesame 8ks,Veggie Sesame 8ks,"Avocado, cucumber, cheese, radish, teriyaki sauce","Avokádo, okurka, sýr, ředkev, teriyaki omáčka",239,
+Sushi and Sashimi,Sushi a Sashimi,Losos 8ks,Inside-out Salmon (8 ks),Inside-out Losos (8 ks),"Salmon, crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Losos, krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,Čerstvé / Fresh=319|Flambované / Flambé=349
+Sushi and Sashimi,Sushi a Sashimi,Tuňák 8ks,Inside-out Tuna (8 ks),Inside-out Tuňák (8 ks),"Tuna, crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Tuňák, krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,Čerstvé / Fresh=329|Flambované / Flambé=359
+Sushi and Sashimi,Sushi a Sashimi,Ebi 8ks,Inside-out Ebi (8 ks),Inside-out Ebi (8 ks),"Shrimp, crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krevety, krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,Čerstvé / Fresh=319|Flambované / Flambé=349
+Sushi and Sashimi,Sushi a Sashimi,Fusion Mix 8ks,Inside-out Fusion Mix (8 ks),Inside-out Fusion Mix (8 ks),"Salmon, tuna, crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Losos, tuňák, krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,Čerstvé / Fresh=319|Flambované / Flambé=349
+Sushi and Sashimi,Sushi a Sashimi,,Inside-out Unagi (8 ks),Inside-out Unagi (8 ks),"Eel, crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Úhoř, krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,Čerstvé / Fresh=319|Flambované / Flambé=349
+Sushi and Sashimi,Sushi a Sashimi,,Inside-out Avocado (8 ks),Inside-out Avocado (8 ks),"Crab, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krab, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",309,
+Tempura fusion,Tempura fusion,Sake Tempura,Sake Tempura,Sake Tempura,"Salmon, pickled radish, sesame, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Losos, nakládaná ředkev, sezam, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,6 ks=239|12 ks=419
+Tempura fusion,Tempura fusion,Tuna Tempura,Tuna Tempura,Tuna Tempura,"Tuna, pickled radish, sesame, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Tuňák, nakládaná ředkev, sezam, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,6 ks=239|12 ks=419
+Tempura fusion,Tempura fusion,Kani Tempura,Kani Tempura,Kani Tempura,"Crab sticks, pickled radish, sesame, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krabí tyčinky, nakládaná ředkev, sezam, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,6 ks=219|12 ks=399
+Tempura fusion,Tempura fusion,Ebi Tempura,Ebi Tempura,Ebi Tempura,"Tempura shrimp, pickled radish, sesame, avocado, cucumber, cheese, mayonnaise, teriyaki and spicy sauce","Krevety v tempuře, nakládaná ředkev, sezam, avokádo, okurka, sýr, majonéza, teriyaki a pálivá omáčka",,6 ks=229|12 ks=409
+Pokke bowl,Pokké,Poké Bowl,Poké Bowl,Poké Bowl,"Avocado, cucumber, radish, corn, seaweed, rice, roe, sesame, mayonnaise, teriyaki sauce","Avokádo, okurka, ředkvičky, kukuřice, mořské řasy, rýže, kaviár, sezam, majonéza, teriyaki omáčka",,"Losos / Salmon=319|Tuňák / Tuna=329|Krevety / Shrimp=319|Krevety tempura / Tempura shrimp=329|Grilovaná kuřecí prsa / Grilled chicken breast=309|Mix (losos, tuňák, krevety / salmon, tuna, shrimp)=329|Tofu=299|Úhoř / Eel=339"
+Sushi set,Sushi set,Menu 1 (26ks),Menu 1 (26ks),Menu 1 (26ks),"8× maki salmon, 8× maki tuna, 8× maki kani, 2× nigiri salmon","8× maki losos, 8× maki tuňák, 8× maki kani, 2× nigiri losos",389,
+Sushi set,Sushi set,Menu 2 (24ks),Menu 2 (24ks),Menu 2 (24ks),"8× maki avocado, 8× kappa maki, 8× uramaki veggie","8× maki avokádo, 8× kappa maki, 8× uramaki veggie",389,
+Sushi set,Sushi set,Menu 3 (24ks),Menu 3 (24ks),Menu 3 (24ks),"8× maki tuna, 8× maguro masago, 6× sake tempura, 2× nigiri avocado","8× maki tuňák, 8× maguro masago, 6× sake tempura, 2× nigiri avokádo",699,
+Sushi set,Sushi set,Menu 4 (30ks),Menu 4 (30ks),Menu 4 (30ks),"8× maki salmon, 8× sake masago, 8× inside-out salmon, 6× ebi tempura","8× maki losos, 8× sake masago, 8× inside-out losos, 6× ebi tempura",839,
+Sushi set,Sushi set,Menu 5 (26ks),Menu 5 (26ks),Menu 5 (26ks),"2× nigiri salmon, 2× nigiri tuna, 2× nigiri avocado, 6× tuna tempura, 6× ebi tempura, 8× unagi sesame","2× nigiri losos, 2× nigiri tuňák, 2× nigiri avokádo, 6× tuňák tempura, 6× ebi tempura, 8× unagi sezam",939,
+Sushi set,Sushi set,Menu 6 (44ks),Menu 6 (44ks),Menu 6 (44ks),"3× sashimi salmon, 3× sashimi tuna, 6× kani tempura, 8× maki salmon, 8× maki avocado, 8× tempura masago, 8× fusion mix","3× sashimi losos, 3× sashimi tuňák, 6× kani tempura, 8× maki losos, 8× maki avokádo, 8× tempura masago, 8× fusion mix",1199,
+Sushi set,Sushi set,,Menu 7 (60 ks),Menu 7 (60 ks),"3× sashimi salmon, 3× sashimi tuna, 8× maki avocado, 8× maki salmon, 8× sake masago, 8× inside-out salmon, 10× California shrimp, 12× kani tempura","3× sashimi losos, 3× sashimi tuňák, 8× maki avokádo, 8× maki losos, 8× sake masago, 8× inside-out losos, 10× California krevety, 12× kani tempura",1839,
+Soft drinks,Nealkoholické nápoje,,"Coca-Cola / Coca-Cola Zero (0,33 l)","Coca-Cola / Coca-Cola Zero (0,33 l)",,,69,
+Soft drinks,Nealkoholické nápoje,,"Fanta / Sprite (0,33 l)","Fanta / Sprite (0,33 l)",,,69,
+Soft drinks,Nealkoholické nápoje,,"Exotic drink (mango, lychee, 0,33 l)","Exotický nápoj (mango, liči, 0,33 l)",,,69,
+Soft drinks,Nealkoholické nápoje,,"Still or sparkling water (0,33 l)","Neperlivá nebo perlivá voda (0,33 l)",,,65,
+Soft drinks,Nealkoholické nápoje,,"Kinley Ginger (0,25 l)","Kinley Ginger (0,25 l)",,,75,
+Soft drinks,Nealkoholické nápoje,,Carafe of lemon water (1 l),Karafa vody s citronem (1 l),,,55,
+Soft drinks,Nealkoholické nápoje,,"Cappy (0,25 l)","Cappy (0,25 l)",,,75,
+Homemade lemonade,Domácí limonády,,"Strawberry, lemon (0,46 l)","Jahoda, citron (0,46 l)",,,99,
+Homemade lemonade,Domácí limonády,,"Passion fruit, kumquat (0,46 l)","Marakuja, kumquat (0,46 l)",,,105,
+Homemade lemonade,Domácí limonády,,"Peach, lemon (0,46 l)","Broskev, citron (0,46 l)",,,99,
+Homemade lemonade,Domácí limonády,,"Lychee, lemon (0,46 l)","Liči, citron (0,46 l)",,,99,
+Homemade lemonade,Domácí limonády,,Homemade lemon iced tea (1 l),Domácí ledový citronový čaj (1 l),,,159,
+Hot tea,Horké čaje,,Tea,Čaj,,,79,
+Hot tea,Horké čaje,,Black tea,Černý čaj,,,79,
+Hot tea,Horké čaje,,Fruit tea,Ovocný čaj,,,79,
+Hot tea,Horké čaje,,Mint tea,Mátový čaj,,,79,
+Hot tea,Horké čaje,,Vietnamese green tea,Vietnamský čaj,,,99,
+Hot tea,Horké čaje,,Ginger tea,Zázvorový čaj,,,79,
+Coffee,Káva,,Vietnamese coffee,Vietnamská káva,,,89,
+Coffee,Káva,,Ca Phe Sua Da,Ca Phe Sua Da,Vietnamese iced coffee,Vietnamská ledová káva,99,
+Beer,Pivo,,Staropramen,Staropramen,,,,"0,3 l=59|0,5 l=69"
+Beer,Pivo,,"Gambrinus / Birell (bottled, 0,5 l)","Gambrinus / Birell (láhev, 0,5 l)",,,69,
+Beer,Pivo,,"Pilsner Urquell (bottled, 0,5 l)","Pilsner Urquell (láhev, 0,5 l)",,,75,
+Beer,Pivo,,"Bottled beer (0,5 l)","Lahvové pivo (0,5 l)",,,69,
+Beer,Pivo,,"Seasonal beer (0,5 l)","Sezónní pivo (0,5 l)",,,69,
+Alcoholic drinks,Alkoholické nápoje,,White wine,Bílé víno,"Palais de France, Tarapacá, Znovín Znojmo","Palais de France, Tarapacá, Znovín Znojmo",,"0,1 l=85|0,75 l=449"
+Alcoholic drinks,Alkoholické nápoje,,Red wine,Červené víno,"Palais de France, Tarapacá, Znovín Znojmo","Palais de France, Tarapacá, Znovín Znojmo",,"0,1 l=85|0,75 l=449"
+Alcoholic drinks,Alkoholické nápoje,,Rosé wine,Růžové víno,"Palais de France, Znovín Znojmo","Palais de France, Znovín Znojmo",,"0,1 l=85|0,75 l=449"
+Alcoholic drinks,Alkoholické nápoje,,Prosecco,Prosecco,,,,"0,1 l=85|0,75 l=449"
+Alcoholic drinks,Alkoholické nápoje,,Seasonal wine,Sezónní víno,,,,"0,1 l=85|0,75 l=449"
+Alcoholic drinks,Alkoholické nápoje,,"Finlandia (0,04 l)","Finlandia (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Absolut (0,04 l)","Absolut (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Božkov Rum (0,04 l)","Božkov Rum (0,04 l)",,,79,
+Alcoholic drinks,Alkoholické nápoje,,"Havana Club (0,04 l)","Havana Club (0,04 l)",,,95,
+Alcoholic drinks,Alkoholické nápoje,,"Jack Daniel’s (0,04 l)","Jack Daniel’s (0,04 l)",,,99,
+Alcoholic drinks,Alkoholické nápoje,,"Jack Daniel’s Honey (0,04 l)","Jack Daniel’s Honey (0,04 l)",,,99,
+Alcoholic drinks,Alkoholické nápoje,,"Jim Beam (0,04 l)","Jim Beam (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Becherovka (0,04 l)","Becherovka (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Fernet (0,04 l)","Fernet (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Jägermeister (0,04 l)","Jägermeister (0,04 l)",,,89,
+Alcoholic drinks,Alkoholické nápoje,,"Seasonal spirits (0,04 l)","Sezónní alkohol (0,04 l)",,,79,

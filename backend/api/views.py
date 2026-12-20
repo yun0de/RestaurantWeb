@@ -1,6 +1,7 @@
 from django.db.models import Prefetch
 from django.shortcuts import render
 
+from .favorites import favorite
 from .models import MenuCategory, MenuItem
 from .visual_menu import menu_pages
 from .site_context import get_primary_restaurant
@@ -15,7 +16,7 @@ def home(request):
     )
 
     return render(request, "home.html", {
-        "menu_items": featured_items
+        "menu_items": [favorite(item) for item in featured_items]
     })
 
 

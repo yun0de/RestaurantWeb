@@ -1,0 +1,5 @@
+{% if item.photo %}
+  <span class="favorite-photo{% if item.crop %} favorite-photo--{{ item.crop }}{% endif %}">
+    <img src="{{ item.photo }}" alt="" loading="lazy" decoding="async">
+  </span>
+{% endif %}

@@ -1,52 +1,15 @@
-<!-- MENU MODAL -->
-<div id="menuModal"
-     class="fixed inset-0 z-50 hidden flex items-center justify-center px-4 py-6"
-     aria-hidden="true">
-
-  <div id="modalBackdrop"
-       class="absolute inset-0 bg-black bg-opacity-60 transition-opacity"></div>
-
-  <div id="modalPanel"
-       class="relative bg-white rounded-lg shadow-xl max-w-3xl w-full
-              transform transition-all scale-95 opacity-0"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="modalTitle"
-       aria-describedby="modalDescription"
-       aria-hidden="true">
-
-    <!-- Close button -->
-    <button id="modalClose"
-            aria-label="Close"
-            class="absolute top-3 right-3 w-12 h-12 rounded-full bg-white
-                   shadow-lg border flex items-center justify-center z-50">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M6 6L18 18M6 18L18 6"
-              stroke="#111" stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-      </svg>
-    </button>
-
-    <div class="p-6 max-h-[80vh] overflow-y-auto">
-      <img id="modalImage"
-           src=""
-           alt=""
-           class="w-full h-72 md:h-96 object-cover rounded mb-4">
-
-      <div class="flex items-start justify-between mb-3">
-        <h2 id="modalTitle" class="text-2xl font-semibold"></h2>
-        <div id="modalPrice"
-             class="text-lg font-bold text-asian-red ml-4"></div>
-      </div>
-
-      <div id="modalDescription"
-           class="text-gray-700 leading-relaxed whitespace-pre-line"></div>
-
-      <div id="modalVariants" class="mt-4 space-y-2 hidden"></div>
-    </div>
+<dialog id="dish-{{ item.id }}" class="dish-dialog" aria-labelledby="title-{{ item.id }}" closedby="any">
+  <form method="dialog">
+    <button autofocus aria-label="{% if LANGUAGE_CODE == 'cs' %}Zavřít{% else %}Close{% endif %}">×</button>
+  </form>
+  {% include "partials/favorite_photo.html" %}
+  <div class="dish-details">
+    <h3 id="title-{{ item.id }}" class="font-boong-serif">{{ item.title }}</h3>
+    {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+    {% for variant in item.variants %}
+      <div><span>{{ variant.name }}</span><strong>{{ variant.price|floatformat:"-2" }} Kč</strong></div>
+    {% empty %}
+      {% if item.price != None %}<strong>{{ item.price|floatformat:"-2" }} Kč</strong>{% endif %}
+    {% endfor %}
   </div>
-</div>
-
-{% load static %}
-<script src="{% static 'js/menu-modal.js' %}" defer></script>
+</dialog>

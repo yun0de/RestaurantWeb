@@ -127,65 +127,37 @@
   </section>
 
   <!-- FEATURED DISHES -->
-  <section id="favorites" class="bg-boong-ivory py-24 md:py-32">
-    <div class="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-12">
-      <div class="reveal-up mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <p class="mb-4 text-sm uppercase text-boong-jade">{% trans "From the Kitchen" %}</p>
-          <h2 class="font-boong-serif text-5xl leading-none text-boong-ink md:text-6xl">{% trans "House Favorites." %}</h2>
+  {% if menu_items %}
+    <section id="favorites" aria-labelledby="favorites-heading">
+      <div class="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-12">
+        <div class="favorites-heading">
+          <h2 id="favorites-heading" class="font-boong-serif">{% trans "House Favorites." %}</h2>
+          <a href="{% url 'menu' %}">{% trans "View Full Menu" %}</a>
         </div>
-        <a href="{% url 'menu' %}" class="w-fit border-b border-boong-crimson pb-1 text-sm uppercase text-boong-crimson transition hover:border-boong-ink hover:text-boong-ink">{% trans "View Full Menu" %}</a>
-      </div>
 
-      {% if menu_items %}
-        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div class="favorites-list" data-count="{{ menu_items|length }}">
           {% for item in menu_items %}
-            <article class="reveal-up group cursor-pointer" style="--delay: {{ forloop.counter0 }}00ms">
-              <button
-                type="button"
-                class="modal-open block w-full text-left"
-                aria-label="View {{ item.name }}"
-                data-title="{% if LANGUAGE_CODE == 'cs' and item.name_alternative %}{{ item.name_alternative }}{% else %}{{ item.name }}{% endif %}"
-                data-description="{% if LANGUAGE_CODE == 'cs' and item.description_alternative %}{{ item.description_alternative }}{% else %}{{ item.description|default:'' }}{% endif %}"
-                data-price="{% if item.price_summary %}{{ item.price_summary }}{% endif %}"
-                data-variants="{% for variant in item.variants.all %}{{ variant.name }}|{{ variant.formatted_price }}{% if not forloop.last %};{% endif %}{% endfor %}"
-                data-image="{% if item.photo %}{{ item.photo.url }}{% else %}{% static 'img/menu-1.jpg' %}{% endif %}"
-              >
-                <span class="image-zoom-container relative mb-6 block aspect-[4/5] overflow-hidden border border-boong-stone bg-boong-stone/40">
-                  <img
-                    src="{% if item.photo %}{{ item.photo.url }}{% else %}{% static 'img/menu-1.jpg' %}{% endif %}"
-                    alt="{% if LANGUAGE_CODE == 'cs' and item.name_alternative %}{{ item.name_alternative }}{% else %}{{ item.name }}{% endif %}"
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover sepia-[.08]"
-                  >
-                  <span class="absolute bottom-5 left-5 translate-y-3 bg-boong-ink/85 px-4 py-2 text-sm text-boong-ivory opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{% trans "Discover" %}</span>
-                </span>
-              </button>
-
-              <div class="flex items-start justify-between gap-6 border-t border-boong-stone pt-4 transition group-hover:border-boong-crimson">
-                <div>
-                  <h3 class="font-boong-serif text-3xl leading-tight text-boong-ink transition group-hover:text-boong-crimson">
-                    {% if LANGUAGE_CODE == "cs" and item.name_alternative %}{{ item.name_alternative }}{% else %}{{ item.name }}{% endif %}
-                  </h3>
-                  {% if item.description or item.description_alternative %}
-                    <p class="mt-2 text-sm leading-relaxed text-boong-ink/60">
-                      {% if LANGUAGE_CODE == "cs" and item.description_alternative %}{{ item.description_alternative }}{% else %}{{ item.description }}{% endif %}
-                    </p>
-                  {% endif %}
-                </div>
-                {% if item.price_summary %}
-                  <span class="shrink-0 whitespace-nowrap font-boong-serif text-xl text-boong-ink">{{ item.price_summary }}</span>
+            <article class="favorite">
+              {% include "partials/favorite_photo.html" %}
+              <div class="favorite-heading">
+                <h3 class="font-boong-serif">
+                  <a href="{% url 'menu' %}" data-dish="dish-{{ item.id }}">{{ item.title }}</a>
+                </h3>
+                {% if item.price != None %}
+                  <span class="favorite-price">
+                    {% if item.varies %}{% if LANGUAGE_CODE == 'cs' %}od{% else %}from{% endif %} {% endif %}{{ item.price|floatformat:"-2" }} Kč
+                  </span>
                 {% endif %}
               </div>
+              {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+              {% include "partials/menu_modal.html" %}
             </article>
           {% endfor %}
         </div>
-      {% else %}
-        <p class="text-boong-ink/60">{% trans "No menu items found." %}</p>
-      {% endif %}
-    </div>
-  </section>
+      </div>
+    </section>
+    <script src="{% static 'js/menu-modal.js' %}" defer></script>
+  {% endif %}
 
   <!-- MENU DISCOVERY -->
   <section class="grid min-h-[52vh] grid-cols-1 border-y border-boong-stone bg-boong-ink md:grid-cols-2">
@@ -261,5 +233,4 @@
     </div>
   </section>
 
-{% include "partials/menu_modal.html" %}
 {% endblock %}

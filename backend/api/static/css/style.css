@@ -278,97 +278,6 @@ footer {
 
 
 
-/* Fix animation transform so it starts centered */
-#modalPanel {
-  transform: translateY(0) scale(.98);
-}
-
-#modalPanel.show,
-#modalPanel[aria-hidden="false"] {
-  transform: translateY(0) scale(1);
-}
-
-/* Modal explicit transitions & sizing (REPLACEMENT) */
-#menuModal .backdrop-visible { opacity: 1; }
-
-#modalPanel {
-  transform-origin: center;
-  transform: translateY(-8px) scale(.98);
-  transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s ease;
-  opacity: 0;
-  will-change: transform, opacity;
-  box-shadow: 0 12px 40px rgba(2,6,23,0.2);
-}
-
-/* When JS opens the modal we set inline styles. This CSS is the fallback. */
-#modalPanel[aria-hidden="false"] {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-/* Big image sizing in modal */
-#modalImage { display:block; width:100%; height:auto; object-fit:cover; }
-
-/* Constrain modal content height and allow scrolling for long descriptions */
-#modalPanel > .p-6 { max-height: 80vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-
-/* Prevent background page scroll while modal open */
-.body-modal-open { overflow: hidden !important; }
-/* --- clickable image button reset (optional cleanup) --- */
-.menu-card__media button.modal-open {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-/* ensure the inner img fills the button area correctly */
-.menu-card__media button.modal-open img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Strong, always-right-positioned close button */
-.modal-close-btn {
-  position: absolute !important;
-  top: 12px !important;
-  right: 12px !important;
-
-  width: 48px;
-  height: 48px;
-
-  background: white;
-  border-radius: 9999px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #333;
-  cursor: pointer;
-
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-  z-index: 9999;
-
-  border: 1px solid rgba(0,0,0,0.1);
-
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.modal-close-btn:hover {
-  transform: scale(1.07);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-}
-
-.modal-close-btn svg {
-  pointer-events: none;
-}
-
 .founder-photo {
   width: 220px;       /* circle size */
   height: 220px;      /* MUST match width */
@@ -1082,14 +991,14 @@ body {
 }
 
 .footer-credit-link:focus-visible {
-  outline: 2px solid var(--boong-jade);
+  outline: 2px solid var(--boong-gold);
   outline-offset: 5px;
   border-radius: 8px;
 }
 
 .footer-credit-prefix {
-  color: rgba(245, 243, 236, 0.5);
-  font-size: 0.66rem;
+  color: rgba(245, 243, 236, 0.65);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -1669,4 +1578,213 @@ body {
     align-items: start;
     flex-direction: column;
   }
+}
+
+/* Keep the wordmark and language controls legible on the ivory header. */
+#site-header img { filter: brightness(0); }
+
+@media (max-width: 28rem) {
+  #site-header > .mx-auto { padding: .875rem clamp(.5rem, 3vw, 1rem); }
+  #site-header > .mx-auto > a img { display: none; }
+  #site-header > .mx-auto > a span { font-size: clamp(1.25rem, 6vw, 1.6rem); }
+  #site-header > .mx-auto > div { gap: .5rem; }
+  #site-header a[href$="#visit"] {
+    padding-inline: .75rem;
+    white-space: nowrap;
+    font-size: .75rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 60rem) {
+  #site-header > .mx-auto { padding-inline: 1.25rem; }
+  #site-header nav { gap: 1rem; }
+  #site-header nav a { font-size: .75rem; }
+  #site-header > .mx-auto > a img { display: none; }
+}
+
+/* House favorites */
+#favorites {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background: var(--boong-ivory);
+}
+
+.favorites-heading, .favorite-heading, .dish-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1rem;
+}
+
+.favorites-heading {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.favorites-heading h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.favorites-heading a {
+  color: var(--boong-crimson);
+  padding-block: .6rem .25rem;
+  border-bottom: 1px solid;
+}
+
+.favorites-list {
+  display: grid;
+  gap: 2rem clamp(1rem, 2vw, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 42rem) {
+  .favorites-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 48rem) {
+  .favorites-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .favorites-list:is([data-count="2"], [data-count="4"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .favorites-list[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.favorite {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.favorite-photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 3;
+  background: var(--boong-ink);
+}
+
+.favorite-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The existing wide photo has more table around the bowl. */
+.favorite-photo img[src$="/pho.png"] {
+  transform: scale(1.38);
+  transform-origin: 50% 70%;
+}
+
+/* Window into the original menu sheet, in coordinates at the reference width. */
+.favorite-photo--hoisin { --page: 620; --x: 35; --y: 173; --frame: 276; }
+.favorite-photo--red { --page: 620; --x: 330; --y: 494; --frame: 218; }
+.favorite-photo--yellow { --page: 620; --x: 74; --y: 326; --frame: 215; }
+.favorite-photo--pho { --page: 905; --x: 626; --y: 202; --frame: 188; }
+
+.favorite-photo[class*="favorite-photo--"] img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% * var(--page) / var(--frame));
+  height: auto;
+  left: calc(-100% * var(--x) / var(--frame));
+  top: calc(-100% * var(--y) / var(--frame) * 5 / 3);
+}
+
+.favorite-heading {
+  margin-block: 1.2rem .65rem;
+}
+
+.favorite h3 {
+  font-size: clamp(1.75rem, 2.25vw, 2.125rem);
+  line-height: 1.1;
+}
+
+@container (max-width: 21rem) {
+  .favorite-heading {
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .favorite-heading h3 { font-size: 1.65rem; }
+}
+
+.favorite-heading a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.favorite-price, .dish-details strong {
+  color: var(--boong-crimson);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.favorite p {
+  color: var(--boong-jade);
+  font-size: .975rem;
+  line-height: 1.6;
+}
+
+#favorites :is(a, button):focus-visible {
+  outline: 2px solid var(--boong-crimson);
+  outline-offset: 4px;
+}
+
+.favorite-heading a:hover, .favorites-heading a:hover {
+  color: var(--boong-crimson);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.dish-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: min(32rem, 92%);
+  max-height: 88vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--boong-ink);
+  background: var(--boong-ivory);
+}
+
+.dish-dialog::backdrop {
+  background: var(--boong-ink);
+  opacity: .72;
+}
+
+.dish-dialog button {
+  position: absolute;
+  right: .75rem;
+  top: .75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  background: var(--boong-ivory);
+  z-index: 1;
+  cursor: pointer;
+}
+
+.dish-details {
+  padding: 1.75rem;
+}
+
+.dish-dialog form + .dish-details h3 {
+  padding-right: 2.5rem;
+}
+
+.dish-details p {
+  margin-block: .75rem 1.25rem;
+}
+
+.dish-details > div {
+  padding-block: .6rem;
+  border-top: 1px solid var(--boong-stone);
 }
